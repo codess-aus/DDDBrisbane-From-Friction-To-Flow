@@ -1,0 +1,16 @@
+# MkDocs config: the whole site is one cinematic page rendered by the custom
+# theme in ./theme/main.html. No stock theme is used.
+site_name: From Friction to Flow · DDD Brisbane 2026 companion
+site_description: The companion guide to Michelle Sandford's DDD Brisbane 2026 talk. Copilot, focus, and the trust that makes speed worth having.
+site_url: https://codess-aus.github.io/DDDBrisbane-From-Friction-To-Flow/
+site_author: Michelle Sandford
+repo_url: https://github.com/codess-aus/DDDBrisbane-From-Friction-To-Flow
+theme:
+  name: null # no stock theme: we ship our own
+  custom_dir: theme
+# The original GIFs stay in the repo but out of the published site;
+# scripts/build_images.py turns them into lighter WebP loops in docs/img.
+exclude_docs: |
+  assets/
+# One page, no search box: switch off the default search plugin.
+plugins: []

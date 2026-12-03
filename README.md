@@ -1,5 +1,36 @@
 # DDDBrisbane-From-Friction-To-Flow
 
+## Companion website
+
+**Live:** https://codess-aus.github.io/DDDBrisbane-From-Friction-To-Flow/
+
+This is a cinematic, scroll-driven companion guide for people who saw the talk. It covers the same story (night, the paddle out, the wave, the leash, the crash-test dummy, check your gear, Go, sunrise), with a living sky, an ambient soundtrack you can switch on, interactive moments and a full-screen **Replay the talk** mode that steps through the 16 slides with recaps.
+
+| Path | What it is |
+|---|---|
+| `theme/main.html` | The whole page: cold open, HUD, 14 acts, appendix and Replay dialog |
+| `docs/css/flow.css` | Look and motion (reveals, Flow meter, responsive and reduced-motion rules) |
+| `docs/js/flow.js` | The engine: canvas world, scroll scenes, Web Audio, calculator, Flow × Trust, Monday moves, Replay |
+| `docs/img/` | Web-ready art made from the deck by `scripts/build_images.py` (committed) |
+| `mkdocs.yml` | MkDocs config with a custom theme (no Markdown pages needed) |
+| `.github/workflows/pages.yml` | Builds with `mkdocs build --strict` and deploys to GitHub Pages on every push to `main` |
+
+Run it locally:
+
+```bash
+pip install -r requirements.txt   # MkDocs
+mkdocs serve                      # http://127.0.0.1:8000/DDDBrisbane-From-Friction-To-Flow/
+```
+
+Rebuild the images after changing slides or GIFs (needs Pillow):
+
+```bash
+pip install pillow
+python scripts/build_images.py
+```
+
+---
+
 # From Friction to Flow · Speaker talk track
 
 **DDD Brisbane 2026** · Saturday 5 December · 40-minute session  

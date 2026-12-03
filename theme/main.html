@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en-AU" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ config.site_name }}</title>
+  <meta name="description" content="{{ config.site_description }}">
+  <meta name="author" content="{{ config.site_author }}">
+  <meta name="theme-color" content="#06051f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="From Friction to Flow · DDD Brisbane 2026">
+  <meta property="og:description" content="Copilot, focus, and the trust that makes speed worth having. The companion guide to the talk.">
+  <meta property="og:url" content="{{ config.site_url }}">
+  <meta property="og:image" content="{{ config.site_url }}img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306051f'/%3E%3Cpath d='M3 18l3-5 3 7 3-6 2 4c3 0 4-6 8-6s5 6 7 6' fill='none' stroke='%234ff0ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="{{ base_url }}/img/loop-01.webp" media="(min-width: 701px)">
+  <link rel="stylesheet" href="{{ base_url }}/css/flow.css?v={{ build_date_utc.strftime('%Y%m%d%H%M%S') }}">
+  <!-- Swap no-js for js before first paint so reveal styles only apply when scripts can undo them. -->
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+</head>
+<body>
+{#- Text-free art crop with a 640px mobile variant. -#}
+{% macro art(n, alt, w, h, sizes="(max-width: 900px) 92vw, 46vw") -%}
+<img src="{{ base_url }}/img/art-{{ "%02d"|format(n) }}.webp" srcset="{{ base_url }}/img/art-{{ "%02d"|format(n) }}-640.webp 640w, {{ base_url }}/img/art-{{ "%02d"|format(n) }}.webp {{ w }}w" sizes="{{ sizes }}" width="{{ w }}" height="{{ h }}" alt="{{ alt }}" loading="lazy" decoding="async">
+{%- endmacro %}
+{#- Animated loop with a still frame for reduced motion and a lighter mobile file. -#}
+{% macro loop(n, alt, w, h, eager=false) -%}
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="{{ base_url }}/img/loop-{{ "%02d"|format(n) }}-still.webp">
+  <source media="(max-width: 700px)" srcset="{{ base_url }}/img/loop-{{ "%02d"|format(n) }}-640.webp">
+  <img src="{{ base_url }}/img/loop-{{ "%02d"|format(n) }}.webp" width="{{ w }}" height="{{ h }}" alt="{{ alt }}" {% if not eager %}loading="lazy" {% endif %}decoding="async">
+</picture>
+{%- endmacro %}
+
+  <a class="skip" href="#main">Skip to the story</a>
+
+  <!-- ============ COLD OPEN: a focus line breaks into white water, then becomes a wave ============ -->
+  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <canvas id="intro-canvas" aria-hidden="true"></canvas>
+    <div class="intro__inner">
+      <p class="mono intro__kicker" id="intro-kicker">DDD Brisbane 2026 · The companion guide</p>
+      <p class="intro__title" id="intro-title">From <span class="fx-friction" data-text="Friction">Friction</span> to <span class="fx-flow">Flow</span></p>
+      <p class="intro__line" id="intro-line" aria-live="polite">This story has sound. Headphones recommended.</p>
+      <div class="intro__actions" id="intro-actions">
+        <button class="btn btn--primary" id="enter-sound" type="button"><span aria-hidden="true">≋</span> Enter with sound</button>
+        <button class="btn btn--ghost" id="enter-silent" type="button">Enter silently</button>
+      </div>
+    </div>
+    <button class="intro__skip" id="intro-skip" type="button">Skip intro</button>
+  </div>
+
+  <!-- ============ LIVING WORLD: fixed ocean-sky canvas behind everything ============ -->
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ HUD: sky phase, act dots, sound and replay ============ -->
+  <header class="hud" aria-label="Story controls">
+    <div class="hud__sky" title="From night to sunrise">
+      <svg class="sky-arc" viewBox="0 0 48 26" aria-hidden="true">
+        <path d="M4 23 A20 20 0 0 1 44 23" class="sky-arc__track"/>
+        <circle id="sky-dot" cx="4" cy="23" r="3.6"/>
+      </svg>
+      <span class="mono hud__phase"><b id="sky-phase">Night</b> <span id="sky-note">Coda is waiting</span></span>
+    </div>
+    <nav class="hud__nav" aria-label="Acts">
+      <ol id="dots">
+        <li><a href="#night" data-label="Night"><span class="sr-only">Act 1: Night</span></a></li>
+        <li><a href="#paddle" data-label="The paddle out"><span class="sr-only">Act 2: The paddle out</span></a></li>
+        <li><a href="#friction" data-label="Friction"><span class="sr-only">Act 3: Friction</span></a></li>
+        <li><a href="#evidence" data-label="The evidence"><span class="sr-only">Act 4: The evidence</span></a></li>
+        <li><a href="#wave" data-label="The wave"><span class="sr-only">Act 5: The wave</span></a></li>
+        <li><a href="#leash" data-label="The leash"><span class="sr-only">Act 6: The leash</span></a></li>
+        <li><a href="#compression" data-label="Task compression"><span class="sr-only">Act 7: Task compression</span></a></li>
+        <li><a href="#shorter" data-label="A shorter paddle"><span class="sr-only">Act 8: A shorter paddle</span></a></li>
+        <li><a href="#dummy" data-label="The dummy"><span class="sr-only">Act 9: The dummy</span></a></li>
+        <li><a href="#momentum" data-label="Momentum"><span class="sr-only">Act 10: Momentum</span></a></li>
+        <li><a href="#gear" data-label="Check your gear"><span class="sr-only">Act 11: Check your gear</span></a></li>
+        <li><a href="#guardrails" data-label="Guardrails"><span class="sr-only">Act 12: Guardrails</span></a></li>
+        <li><a href="#go" data-label="Go"><span class="sr-only">Act 13: Go</span></a></li>
+        <li><a href="#sunrise" data-label="Sunrise"><span class="sr-only">Act 14: Sunrise</span></a></li>
+      </ol>
+    </nav>
+    <div class="hud__actions">
+      <button class="icon-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Sound is off. Turn sound on">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" class="spk"/><path d="M16.5 8.5c1.6 1.9 1.6 5.1 0 7M19 6c3 3.3 3 8.7 0 12" class="waves"/><path d="M16 9l6 6M22 9l-6 6" class="mute"/></svg>
+      </button>
+      <button class="btn btn--small" id="replay-open" type="button" aria-label="Replay the talk"><span aria-hidden="true">▶</span> Replay<span class="hide-sm"> the talk</span></button>
+    </div>
+  </header>
+
+  <!-- ============ STORY METER: how much of the day is wave, not paddle ============ -->
+  <aside class="meter" id="meter" aria-label="Flow meter, illustrative">
+    <p class="mono meter__label">Flow</p>
+    <svg viewBox="0 0 120 34" class="meter__wave" aria-hidden="true"><path id="meter-path" d="M0 17 H120"/></svg>
+    <p class="meter__val"><b id="meter-val">20</b><span class="meter__pct">%</span> <span id="meter-word" class="mono">late night</span></p>
+    <p class="mono meter__note">Illustrative</p>
+  </aside>
+
+  <main id="main">
+
+    <!-- ===================== ACT 1 · NIGHT ===================== -->
+    <section class="act act--hero" id="night" aria-labelledby="night-h"
+      data-title="Night" data-slides="1" data-meter="20" data-word="late night" data-phase="Night" data-note="Coda is waiting" data-sky="0"
+      data-hue="255" data-energy="0.8" data-chaos="0.25" data-flow="0.2" data-under="0" data-dawn="0" data-cue="open">
+      <div class="hero__bg">{{ loop(1, "Animated illustration: Brisbane at night through a window. The Story Bridge glows over the river, a red-haired developer in cat-ear headphones works at a laptop, and Coda the dog sleeps on the windowsill.", 896, 720, eager=true) }}</div>
+      <div class="sparkles" aria-hidden="true"><i style="--x:62%;--y:18%"></i><i style="--x:78%;--y:9%;--d:1.3s"></i><i style="--x:90%;--y:30%;--d:.6s"></i><i style="--x:70%;--y:40%;--d:2.1s"></i><i style="--x:84%;--y:55%;--d:1.7s"></i></div>
+      <div class="act__text hero__text">
+        <p class="kicker mono">01 · Night · DDD Brisbane 2026</p>
+        <h1 id="night-h" class="title">
+          <span class="title__line">From <span class="fx-friction" data-text="Friction">Friction</span></span>
+          <span class="title__line">to <span class="fx-flow">Flow</span></span>
+        </h1>
+        <p class="lead">Copilot, focus, and the trust that makes speed worth having.</p>
+        <svg class="motif" viewBox="0 0 600 80" aria-hidden="true">
+          <defs>
+            <linearGradient id="motif-grad" x1="0" x2="1"><stop offset="0" stop-color="#ff3d7f"/><stop offset=".32" stop-color="#ff5fd2"/><stop offset=".55" stop-color="#7d8bff"/><stop offset="1" stop-color="#4ff0ff"/></linearGradient>
+          </defs>
+          <path class="motif__base" d="M0 40 H24 L30 22 L36 56 L41 28 L47 52 L52 34 L60 46 L66 26 L72 58 L78 40 H96 L101 30 L106 50 L112 22 L118 60 L124 36 L130 44 L138 40 H150 L156 30 L162 50 L168 40 C190 40 200 22 230 22 S270 58 300 58 S340 22 370 22 S410 58 440 58 S480 22 510 22 S550 58 580 58 S600 40 600 40"/>
+          <path class="motif__run" pathLength="1000" d="M0 40 H24 L30 22 L36 56 L41 28 L47 52 L52 34 L60 46 L66 26 L72 58 L78 40 H96 L101 30 L106 50 L112 22 L118 60 L124 36 L130 44 L138 40 H150 L156 30 L162 50 L168 40 C190 40 200 22 230 22 S270 58 300 58 S340 22 370 22 S410 58 440 58 S480 22 510 22 S550 58 580 58 S600 40 600 40"/>
+        </svg>
+        <p>Brisbane after dark. The Story Bridge is lit, the river is glowing, a laptop hums, and Coda is asleep on the windowsill, waiting for <q>just one more thing</q>. We've all had that night: not because the problem was hard, but because the day was so full of interruptions that the real work only started once everyone else had gone home.</p>
+        <p>This is the companion guide to Michelle Sandford's talk. Every idea, story thread and source, in one place, so you can carry the session back to your team.</p>
+        <ul class="chips" aria-label="At a glance">
+          <li><b>23 min</b> to refocus after an interruption</li>
+          <li><b>73%</b> said Copilot helped them stay in flow</li>
+          <li><b>1 human</b> still says Go</li>
+        </ul>
+        <a class="scroll-cue mono" href="#paddle"><span class="scroll-cue__wave" aria-hidden="true"></span> Paddle out</a>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 2 · THE PADDLE OUT ===================== -->
+    <section class="act act--split" id="paddle" aria-labelledby="paddle-h"
+      data-title="The paddle out" data-slides="2,3" data-meter="14" data-word="paddling" data-phase="Night" data-note="Coda is waiting" data-sky="0.06"
+      data-hue="222" data-energy="1.25" data-chaos="0.62" data-flow="0.15" data-under="0" data-dawn="0" data-cue="paddle">
+      <div class="act__text">
+        <p class="kicker mono">02 · The question</p>
+        <h2 id="paddle-h">Typing was never the <em>bottleneck</em>.</h2>
+        <p class="lead">Most of a surf session is the paddle out.</p>
+        <p>The talk opened with a question: who here has been told AI will make you type faster? Hands went up. Then the reframe. Riding the wave is the easy bit. Most of a session is getting smashed by white water, duck-diving, getting pushed back and paddling again. Most of your energy goes into simply reaching the place where the waves are.</p>
+        <p>A workday can feel exactly like that. All paddle, hardly any wave.</p>
+        <blockquote class="pull">What if the biggest productivity gains came from removing the invisible friction that breaks our focus every day?</blockquote>
+        <ol class="route mono" aria-label="The shape of the talk">
+          <li><span>Friction</span> the paddle out</li>
+          <li><span>Flow</span> the wave</li>
+          <li><span>Real examples</span> from a working week</li>
+          <li><span>Trust</span> because the ocean humbles people who skip the safety bits</li>
+        </ol>
+      </div>
+      <figure class="art" data-tilt>
+        {{ art(2, "Illustration: a red-haired surfer paddles out through crashing white water towards a glowing sunset sky.", 1048, 1120) }}
+        <span class="pin pin--foam" style="--x:56%;--y:60%" aria-hidden="true"></span>
+        <span class="spray" style="--x:56%;--y:58%" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </figure>
+    </section>
+
+    <!-- ===================== ACT 3 · FRICTION ===================== -->
+    <section class="act act--split act--flip" id="friction" aria-labelledby="friction-h"
+      data-title="Friction" data-slides="4" data-meter="6" data-word="white water" data-phase="Night" data-note="Coda is asleep" data-sky="0.12"
+      data-hue="335" data-energy="1.6" data-chaos="1" data-flow="0" data-under="0" data-dawn="0" data-cue="friction">
+      <div class="act__text">
+        <p class="kicker mono">03 · Friction</p>
+        <h2 id="friction-h">Friction is the <em class="hot">paddle out</em>.</h2>
+        <p class="bignum"><b class="count" data-to="23">23</b><span>min</span></p>
+        <p class="bignum__cap">to get back on task after an interruption, on average. Gloria Mark at UC Irvine has spent years studying interrupted work, and this is the number that stuck.</p>
+        <p class="lead">That's not a ping. That's a wave you missed.</p>
+        <ul class="frictions" aria-label="Five kinds of friction">
+          <li><b>Context switching</b> Docs, forums, chat, back to the IDE, back to the docs.</li>
+          <li><b>The blank file</b> The mental cost of starting from zero, every single time.</li>
+          <li><b>Boilerplate</b> Writing the thing you know you wrote six months ago.</li>
+          <li><b>Knowledge sprawl</b> Another framework, another config format, every quarter.</li>
+          <li><b>The intent-to-code gap</b> You know exactly what you want to build. You just can't see the first line.</li>
+        </ul>
+      </div>
+      <figure class="art art--pings" data-tilt>
+        {{ art(4, "Illustration: a towering wave made of browser windows, chat bubbles, sticky notes, loading spinners and red notification dots.", 1052, 1126) }}
+        <span class="pin pin--ping" style="--x:57%;--y:30%" aria-hidden="true"></span>
+        <span class="pin pin--ping" style="--x:41%;--y:51%;--d:.8s" aria-hidden="true"></span>
+        <span class="pin pin--ping" style="--x:79%;--y:63%;--d:1.6s" aria-hidden="true"></span>
+        <span class="pin pin--ping" style="--x:26%;--y:78%;--d:2.3s" aria-hidden="true"></span>
+      </figure>
+
+      <!-- Interactive set piece: interruptions per day versus time left for flow -->
+      <div class="calc" id="calc">
+        <div class="calc__head">
+          <p class="kicker mono">Try it · How long is your paddle?</p>
+          <label class="calc__label" for="calc-n">Interruptions in an eight-hour day <b id="calc-n-out" class="mono">4</b></label>
+          <input type="range" id="calc-n" min="0" max="16" step="1" value="4" aria-describedby="calc-text">
+        </div>
+        <canvas id="calc-canvas" width="960" height="150" aria-hidden="true"></canvas>
+        <div class="calc__axis mono" aria-hidden="true"><span>9:00</span><span>11:00</span><span>13:00</span><span>15:00</span><span>17:00</span></div>
+        <dl class="calc__stats">
+          <div><dt class="mono">Paddling</dt><dd id="calc-paddle">1 h 32 min</dd></div>
+          <div><dt class="mono">Longest wave</dt><dd id="calc-longest">96 min</dd></div>
+          <div><dt class="mono">Two-hour waves</dt><dd id="calc-blocks">0</dd></div>
+        </dl>
+        <p id="calc-text" class="calc__text" aria-live="polite">With 4 interruptions, about 1 h 32 min of the day goes on finding your way back. The longest uninterrupted stretch is 96 minutes, so there is no two-hour wave left to catch.</p>
+        <p class="src">An illustrative model, not a measurement: interruptions are spaced evenly through the day and each one costs the 23-minute average refocus time. Real days are messier.</p>
+      </div>
+      <p class="act__coda">In software we're great at measuring the ride: commits, PRs, velocity. <strong>Nobody measures the paddle.</strong></p>
+    </section>
+
+    <!-- ===================== ACT 4 · THE EVIDENCE ===================== -->
+    <section class="act act--split" id="evidence" aria-labelledby="evidence-h"
+      data-title="The evidence" data-slides="5" data-meter="34" data-word="reading the swell" data-phase="Night" data-note="Coda is asleep" data-sky="0.18"
+      data-hue="268" data-energy="0.95" data-chaos="0.42" data-flow="0.38" data-under="0" data-dawn="0.05" data-cue="evidence">
+      <div class="act__text">
+        <p class="kicker mono">04 · The evidence</p>
+        <h2 id="evidence-h">Nobody measures the <em>paddle</em>.</h2>
+        <p>So did AI help with the paddle, or just the ride? When GitHub Next studied Copilot, they surveyed more than 2,000 developers who use it. Of those who agreed:</p>
+        <div class="bars" role="img" aria-label="73 percent said Copilot helped them stay in the flow. 87 percent said it preserved mental effort on repetitive tasks.">
+          <div class="bar" style="--v:73"><p>It helped me stay in the flow</p><span class="bar__track"><span class="bar__fill"></span></span><b class="count" data-to="73" data-suffix="%">73%</b></div>
+          <div class="bar" style="--v:87"><p>It preserved mental effort on repetitive tasks</p><span class="bar__track"><span class="bar__fill"></span></span><b class="count" data-to="87" data-suffix="%">87%</b></div>
+        </div>
+        <p>That's the paddle getting shorter.</p>
+        <div class="callout">
+          <p class="callout__num"><b class="count" data-to="55" data-suffix="%">55%</b> faster</p>
+          <p>And yes, the famous one. In a controlled experiment, 95 developers built an HTTP server in JavaScript. The group with Copilot finished in an average of <b>1 h 11 min</b>, against <b>2 h 41 min</b> without. It's the number on almost every slide about AI.</p>
+        </div>
+        <p>The researchers found something more interesting. When developers describe a productive day, they describe a <em>good</em> day: staying focused, making progress, feeling good at the end of it. Nobody comes in from a great surf bragging about paddling efficiency. They say <q>I caught waves.</q></p>
+        <p class="lead">Developers don't measure a good day in keystrokes.</p>
+        <p class="src">Source: GitHub Blog, <a href="https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/">Research: quantifying GitHub Copilot's impact on developer productivity and happiness</a>, September 2022.</p>
+      </div>
+      <figure class="art art--glitter" data-tilt>
+        {{ art(5, "Illustration: a calm night ocean shimmering under a sunset glow, shooting stars streaking across the sky.", 1054, 1126) }}
+        <span class="glint" style="--x:62%;--y:58%" aria-hidden="true"></span>
+        <span class="glint" style="--x:48%;--y:72%;--d:1.2s" aria-hidden="true"></span>
+        <span class="glint" style="--x:70%;--y:86%;--d:2.4s" aria-hidden="true"></span>
+      </figure>
+    </section>
+
+    <!-- ===================== ACT 5 · THE WAVE ===================== -->
+    <section class="act act--full" id="wave" aria-labelledby="wave-h"
+      data-title="The wave" data-slides="6" data-meter="86" data-word="riding" data-phase="Small hours" data-note="Coda dreams of waves" data-sky="0.3"
+      data-hue="192" data-energy="1.45" data-chaos="0.04" data-flow="1" data-under="0" data-dawn="0" data-cue="wave">
+      <div class="full__bg">{{ loop(6, "Animated illustration: Michelle crouches on her surfboard inside the curl of a glowing blue wave, sparkles drifting around her.", 998, 720) }}</div>
+      <div class="act__text full__text">
+        <p class="kicker mono">05 · Flow</p>
+        <h2 id="wave-h">Flow is catching the <em>wave</em>.</h2>
+        <p class="lead">When you catch one, the paddling stops.</p>
+        <p>Everything goes quiet. You're not thinking about the board, or the paddle, or the white water. You're just in it. Flow is when you're not jumping between tools, tabs or contexts. You're thinking about the outcome, not the mechanics.</p>
+        <ul class="quad">
+          <li><b>Focus</b> Deep work without constant context switches.</li>
+          <li><b>Momentum</b> One meaningful task flows into the next.</li>
+          <li><b>Confidence</b> Trusting the output because you checked it.</li>
+          <li class="quad--hot"><b>Governed speed</b> Faster, without losing quality or control. Hold that thought.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 6 · THE LEASH ===================== -->
+    <section class="act act--split act--flip" id="leash" aria-labelledby="leash-h"
+      data-title="The leash" data-slides="7" data-meter="80" data-word="leashed" data-phase="Small hours" data-note="Coda dreams of waves" data-sky="0.36"
+      data-hue="196" data-energy="1" data-chaos="0.1" data-flow="0.85" data-under="0" data-dawn="0" data-cue="leash">
+      <div class="act__text">
+        <p class="kicker mono">06 · Trust</p>
+        <h2 id="leash-h">Flow without trust becomes <em class="hot">risk</em>. Trust without flow becomes <em class="dim">drag</em>.</h2>
+        <p class="lead"><strong>We need both.</strong></p>
+        <p>Governed speed has a surfing name: the leash. Nobody thinks the leash slows them down. The leash is why you're willing to paddle out into bigger surf in the first place.</p>
+        <p>Keep the leash in mind. It comes back when the talk goes under water.</p>
+
+        <!-- Small interaction: switch flow and trust on and off -->
+        <div class="duo" id="duo" role="group" aria-labelledby="duo-h">
+          <p id="duo-h" class="kicker mono">Try it · Flow × Trust</p>
+          <div class="duo__switches">
+            <button class="switch" id="sw-flow" type="button" aria-pressed="true"><span class="switch__knob" aria-hidden="true"></span> Flow</button>
+            <button class="switch" id="sw-trust" type="button" aria-pressed="true"><span class="switch__knob" aria-hidden="true"></span> Trust</button>
+          </div>
+          <p class="duo__out" id="duo-out" aria-live="polite"><b>Governed speed.</b> The leash is on, so you paddle out further.</p>
+        </div>
+      </div>
+      <figure class="art art--leash" data-tilt>
+        {{ art(7, "Illustration: a surfer's foot on wet sand at the water's edge, a glowing cyan leash looped from ankle to board.", 1049, 1131) }}
+        <svg class="leash-glow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M70 52 C 74 58, 78 64, 74 74 S 62 86, 72 90 S 96 88, 99 84"/></svg>
+      </figure>
+    </section>
+
+    <!-- ===================== ACT 7 · TASK COMPRESSION ===================== -->
+    <section class="act act--banner" id="compression" aria-labelledby="compression-h"
+      data-title="Task compression" data-slides="8" data-meter="70" data-word="building" data-phase="Small hours" data-note="Coda is asleep" data-sky="0.44"
+      data-hue="282" data-energy="1.15" data-chaos="0.14" data-flow="0.72" data-under="0" data-dawn="0" data-cue="rise">
+      <figure class="banner">
+        {{ art(8, "Illustration: a ribbon of blue and pink light streams across a starry sky towards a beam of light rising from a rocky outcrop.", 1600, 483, sizes="100vw") }}
+        <span class="beam" style="--x:85.6%;--y:48%" aria-hidden="true"></span>
+      </figure>
+      <div class="act__text banner__text">
+        <p class="kicker mono">07 · From faster typing to task compression</p>
+        <h2 id="compression-h">It stopped being <em>autocomplete</em>.</h2>
+        <div class="stones-wrap">
+          <svg class="stones__path" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 C 160 4, 340 16, 500 10 S 840 4, 1000 10"/></svg>
+          <ol class="stones">
+            <li><span class="mono">2021</span><b>Autocomplete</b> Finishes the line you were typing.</li>
+            <li><span class="mono">2023</span><b>Chat</b> Answers questions without leaving the IDE.</li>
+            <li><span class="mono">2024</span><b>Repo-aware</b> Knows your codebase and can explain a code path.</li>
+            <li class="stones--now"><span class="mono">2025 →</span><b>Agentic teammate</b> Plans, edits, tests and opens the pull request: agent mode in the IDE, the coding agent that takes an issue, and Copilot in the terminal.</li>
+          </ol>
+        </div>
+        <div class="two-col">
+          <p>At first it looked like a faster keyboard. Like buying a faster board and still paddling the same way.</p>
+          <p>The real change was <strong>task compression</strong>. Not keystrokes: whole chunks of work. It helps you think, too: explore approaches, prototype, and validate an idea before you've sunk a day into it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 8 · A SHORTER PADDLE ===================== -->
+    <section class="act act--split" id="shorter" aria-labelledby="shorter-h"
+      data-title="A shorter paddle" data-slides="9" data-meter="76" data-word="shorter paddle" data-phase="Small hours" data-note="Coda is asleep" data-sky="0.5"
+      data-hue="305" data-energy="1" data-chaos="0.1" data-flow="0.8" data-under="0" data-dawn="0.05" data-cue="shimmer">
+      <div class="act__text">
+        <p class="kicker mono">08 · Real examples</p>
+        <h2 id="shorter-h">Where the paddle got <em>shorter</em>.</h2>
+        <dl class="uses">
+          <div><dt>Coding</dt><dd><b>Start from intent, not a blank file.</b> Describe what you want, review a first draft, refine it. <q>Write everything, then fix everything</q> became <q>orchestrate, review, refine</q>.</dd></div>
+          <div><dt>Debugging</dt><dd><b>A shorter path to root cause.</b> Paste the failure, ask Copilot to explain it and offer hypotheses, then test them.</dd></div>
+          <div><dt>Documentation</dt><dd><b>Written while the code is still fresh.</b> First drafts of READMEs, comments and PR summaries, so the docs keep up with the code for once.</dd></div>
+          <div><dt>Collaboration</dt><dd><b>Hand off the issue, review the PR.</b> Assign a well-scoped issue to the coding agent, it opens a pull request, and humans review it like anyone else's.</dd></div>
+        </dl>
+        <p class="lead">And one more thing about tests…</p>
+      </div>
+      <figure class="art art--holo" data-tilt>
+        {{ art(9, "Illustration: Michelle reaches up to glowing holographic panels for code, search, documents and collaboration in a lantern-lit workshop.", 1048, 1125) }}
+        <span class="glint" style="--x:22%;--y:20%" aria-hidden="true"></span>
+        <span class="glint" style="--x:50%;--y:14%;--d:.9s" aria-hidden="true"></span>
+        <span class="glint" style="--x:28%;--y:45%;--d:1.8s" aria-hidden="true"></span>
+      </figure>
+    </section>
+
+    <!-- ===================== ACT 9 · THE DUMMY ===================== -->
+    <section class="act act--split act--flip" id="dummy" aria-labelledby="dummy-h"
+      data-title="The dummy" data-slides="10" data-meter="44" data-word="testing" data-phase="First light" data-note="Coda stirs" data-sky="0.58"
+      data-hue="225" data-energy="0.7" data-chaos="0.35" data-flow="0.4" data-under="0" data-dawn="0" data-cue="dummy">
+      <div class="act__text">
+        <p class="kicker mono">09 · The test that passed</p>
+        <h2 id="dummy-h">Who isn't this <em class="gold">dummy</em>?</h2>
+        <p>For decades, car crash-test dummies were built around the average man. The tests passed. Every time. Just not for everyone.</p>
+        <p>A passing test proves the code works for the cases somebody thought of. So when Copilot drafts the tests, the first question to ask is: <strong>who isn't this dummy?</strong></p>
+        <pre class="tests" aria-label="An example test run: one case passes, three people were never tested"><code><span class="t-line t-pass">✓ average user, fast network ......... passed</span>
+<span class="t-line t-q">? the slow connection ................ not tested</span>
+<span class="t-line t-q">? the screen reader .................. not tested</span>
+<span class="t-line t-q">? weird data from the legacy system .. not tested</span>
+<span class="t-line t-sum">1 passed · 3 people outside the test</span></code></pre>
+        <p class="lead">A passing test only covers the people you thought of.</p>
+      </div>
+      <figure class="art art--spot" data-tilt>
+        {{ art(10, "Illustration: a yellow crash-test dummy sits alone under a spotlight while, in the shadows behind it, a child, a pregnant woman, a wheelchair user, an older person with a cane and someone on a phone wait outside the light.", 1050, 1129) }}
+        <span class="spot" aria-hidden="true"></span>
+      </figure>
+    </section>
+
+    <!-- ===================== ACT 10 · MOMENTUM ===================== -->
+    <section class="act act--split" id="momentum" aria-labelledby="momentum-h"
+      data-title="Momentum" data-slides="11" data-meter="78" data-word="momentum" data-phase="First light" data-note="Coda stirs" data-sky="0.64"
+      data-hue="196" data-energy="0.9" data-chaos="0.05" data-flow="0.7" data-under="0.9" data-dawn="0" data-cue="dive">
+      <div class="act__text">
+        <p class="kicker mono">10 · A story</p>
+        <h2 id="momentum-h">A stuck task becomes <em>momentum</em>.</h2>
+        <p>An unfamiliar repo. A change you've been avoiding. Before, that kind of work felt like start, stop, switch, reset, repeat. All paddle. In the talk, it became one loop, each step leading straight into the next:</p>
+        <ol class="steps">
+          <li><b>Explore</b> Ask Copilot to summarise the repo and explain how the pieces talk to each other.</li>
+          <li><b>Clarify</b> Map the touchpoints together.</li>
+          <li><b>Generate</b> A first pass in agent mode.</li>
+          <li class="steps--hot"><b>Validate</b> Tests, review, refine. This is where the dummy comes back: Copilot's tests pass, then you ask who isn't this dummy?</li>
+          <li><b>Ship</b> Merge with confidence.</li>
+        </ol>
+        <div class="split-list">
+          <div><p class="mono">What Copilot did</p><ul><li>Explained the code</li><li>Drafted the change and the tests</li><li>Wrote the PR description</li></ul></div>
+          <div><p class="mono">What the human still owned</p><ul><li>The architecture calls</li><li>Reviewing every suggestion</li><li>Security and compliance</li></ul></div>
+        </div>
+        <p class="lead">Copilot didn't replace the expertise. It amplified where it was applied.</p>
+      </div>
+      <figure class="art art--bubbles" data-tilt>
+        {{ art(11, "Illustration: a diver in a brass helmet swims upward through a kelp forest towards shafts of sunlight, trailing bubbles.", 1048, 1128) }}
+        <span class="bubbles" aria-hidden="true"><i style="--x:38%;--s:14px"></i><i style="--x:44%;--s:9px;--d:1.1s"></i><i style="--x:52%;--s:18px;--d:2.2s"></i><i style="--x:47%;--s:7px;--d:3s"></i><i style="--x:41%;--s:11px;--d:3.8s"></i></span>
+      </figure>
+    </section>
+
+    <!-- ===================== ACT 11 · CHECK YOUR GEAR ===================== -->
+    <section class="act act--split act--flip" id="gear" aria-labelledby="gear-h"
+      data-title="Check your gear" data-slides="12" data-meter="72" data-word="gear check" data-phase="First light" data-note="Coda sniffs the fins" data-sky="0.7"
+      data-hue="288" data-energy="1" data-chaos="0.05" data-flow="0.75" data-under="0" data-dawn="0.2" data-cue="gear">
+      <div class="act__text">
+        <p class="kicker mono">11 · The live demo, for you to try</p>
+        <h2 id="gear-h">Check your <em>gear</em>.</h2>
+        <p class="lead">Teach Copilot your repo's rules.</p>
+        <p>The demo started where every good session starts: checking the gear before going in. A repository instructions file tells Copilot your stack, conventions, test style and no-go zones, once, so it follows them every time. Even surfers check the forecast before they paddle out.</p>
+        <ol class="steps steps--compact">
+          <li><b>Add repo instructions</b> Create <code>.github/copilot-instructions.md</code>.</li>
+          <li><b>Ask agent mode for a change</b> Something small and real.</li>
+          <li><b>Watch it follow your rules</b> Without being told twice.</li>
+          <li><b>Review the diff like a PR</b> Reject or edit at least one suggestion, and ask who isn't this dummy.</li>
+        </ol>
+        <p class="src">How-to: <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions">Adding repository custom instructions for GitHub Copilot</a> (GitHub Docs).</p>
+      </div>
+      <div class="gear-media">
+        <figure class="art" data-tilt>
+          {{ art(12, "Illustration: at sunset on the beach, Michelle kneels to wax her surfboard beside a laptop and a dive mask, while Coda sniffs at the fins.", 1051, 1123) }}
+          <span class="glint" style="--x:30%;--y:30%" aria-hidden="true"></span>
+        </figure>
+        <figure class="code" aria-labelledby="code-cap">
+          <figcaption id="code-cap" class="mono"><span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>.github/copilot-instructions.md · an example to adapt</figcaption>
+<pre><code class="ghost"><span class="g"># How we work in this repo</span>
+<span class="g"></span>
+<span class="g">## Stack</span>
+<span class="g">- Python with FastAPI, PostgreSQL for storage</span>
+<span class="g">- Front end: plain JavaScript, no framework</span>
+<span class="g"></span>
+<span class="g">## Conventions</span>
+<span class="g">- Small functions, descriptive names, type hints</span>
+<span class="g">- Every change ships with a test</span>
+<span class="g"></span>
+<span class="g">## Tests</span>
+<span class="g">- pytest, one behaviour per test</span>
+<span class="g">- Cover the people outside the average:</span>
+<span class="g">  slow networks, screen readers, legacy data</span>
+<span class="g"></span>
+<span class="g">## No-go zones</span>
+<span class="g">- Never commit secrets</span>
+<span class="g">- Never hand-edit /migrations</span>
+<span class="g">- Ask before adding a dependency</span></code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 12 · GUARDRAILS ===================== -->
+    <section class="act act--full act--deep" id="guardrails" aria-labelledby="guardrails-h"
+      data-title="Guardrails" data-slides="13" data-meter="82" data-word="governed" data-phase="First light" data-note="Coda stirs" data-sky="0.76"
+      data-hue="190" data-energy="0.85" data-chaos="0" data-flow="0.8" data-under="1" data-dawn="0" data-cue="deep">
+      <div class="full__bg">{{ loop(13, "Animated illustration: two divers in brass helmets rise through blue water beside a glowing guideline, one giving the OK sign, bubbles all around.", 896, 720) }}</div>
+      <div class="act__text full__text">
+        <p class="kicker mono">12 · Guardrails</p>
+        <h2 id="guardrails-h">Trust what brings you <em>back</em>.</h2>
+        <p>Michelle loves the ocean. She surfs. But the first time she tried diving, the moment the mask went over her face, she was genuinely terrified. Not of the water: of the loss of control.</p>
+        <p class="lead">Divers don't go deep because they're fearless. They go deep because they trust the system that brings them back.</p>
+        <p class="mono rule-line">Check your gear · Never dive alone · Come up slowly</p>
+        <p>The guideline isn't slowing them down. It's how they get home. That's how to think about AI in a real organisation.</p>
+        <ul class="quad">
+          <li><b>Security</b> Policies, content exclusions and code scanning stay on.</li>
+          <li><b>Compliance</b> Audit logs and clear data handling.</li>
+          <li><b>Governance</b> Admins decide which models, features and agents are allowed.</li>
+          <li><b>Quality</b> Copilot suggests. Humans review, verify and own every line.</li>
+        </ul>
+        <p>Copilot is powerful, but it isn't accountable. You are: for the code, the decisions and the outcomes.</p>
+        <div class="brakes">
+          <p class="brakes__q">Remember the leash? Why do cars have brakes?</p>
+          <p class="brakes__a">So they can go fast.</p>
+        </div>
+        <p class="lead"><strong>Fast is good. Fast and governed is better.</strong></p>
+      </div>
+    </section>
+
+    <!-- ===================== ACT 13 · GO ===================== -->
+    <section class="act act--split" id="go" aria-labelledby="go-h"
+      data-title="Go" data-slides="14" data-meter="88" data-word="go" data-phase="Dawn" data-note="Coda is up" data-sky="0.86"
+      data-hue="262" data-energy="1.2" data-chaos="0.2" data-flow="0.85" data-under="0" data-dawn="0.3" data-cue="go">
+      <div class="act__text">
+        <p class="kicker mono">13 · July 1969 · Alarm 1202</p>
+        <h2 id="go-h">A human still says <em class="go">Go</em>.</h2>
+        <p>Apollo 11 is on its final descent to the Moon when the guidance computer starts throwing alarms. 1202. 1201. The computer is overloaded.</p>
+        <p>But Margaret Hamilton's team had built the flight software to shed the low-priority work and keep the critical landing tasks running. And in Mission Control, a 26-year-old guidance officer, Steve Bales, had seconds to decide whether to abort. Backed by Jack Garman, who knew what those alarms meant, he called: Go.</p>
+        <p class="lead">The software protected the focus. A human made the call.</p>
+        <ol class="avo">
+          <li><b>Accelerate</b> Let Copilot cut the blank-page time and compress the low-value work.</li>
+          <li><b>Verify</b> Review, run the tests, check assumptions and dependencies, and ask who isn't the dummy.</li>
+          <li><b>Own</b> The final call stays with you.</li>
+        </ol>
+        <p>The controls stay on: least privilege, branch protection, code review, test gates, audit trails. An agent's pull request goes through exactly the same gates as yours.</p>
+        <p class="lead"><strong>Agents can do the work. A human still says Go.</strong> If you outsource the thinking, you're not more productive. You're more risky.</p>
+        <p class="src">Read more: NASA Apollo Lunar Surface Journal, <a href="https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-pa.html">Apollo 11 program alarms</a>.</p>
+      </div>
+      <figure class="art art--go" data-tilt>
+        {{ art(14, "Illustration: Mission Control in 1969. Flight controllers in headsets watch a big screen showing the lunar module descending to the Moon, and one raises his hand.", 1048, 1126) }}
+        <span class="plume" style="--x:31%;--y:30%" aria-hidden="true"></span>
+        <span class="alarm mono" aria-hidden="true"><span class="alarm__code">1202</span><span class="alarm__go">GO</span></span>
+      </figure>
+    </section>
+
+    <!-- ===================== ACT 14 · SUNRISE (Monday moves + finale) ===================== -->
+    <section class="act act--finale" id="sunrise" aria-labelledby="sunrise-h"
+      data-title="Sunrise" data-slides="15,16" data-meter="96" data-word="flow" data-phase="Sunrise" data-note="Walk time" data-sky="1"
+      data-hue="32" data-energy="1" data-chaos="0" data-flow="1" data-under="0" data-dawn="1" data-cue="finale">
+      <div class="monday">
+        <figure class="banner banner--boards">
+          {{ art(15, "Illustration: three surfboards, blue, pink and orange, stand upright in the sand against a blazing sunrise.", 1600, 485, sizes="100vw") }}
+          <span class="board-glow" style="--x:63.2%" data-board="1" aria-hidden="true"></span>
+          <span class="board-glow" style="--x:73.6%" data-board="2" aria-hidden="true"></span>
+          <span class="board-glow" style="--x:83.8%" data-board="3" aria-hidden="true"></span>
+        </figure>
+        <div class="act__text monday__text">
+          <p class="kicker mono">14 · Before next week</p>
+          <h2 id="sunrise-h">Three moves for <em class="gold">Monday</em>.</h2>
+          <p>Every one of them keeps you in control. Take ten seconds and pick the one you'll do first.</p>
+          <ol class="moves">
+            <li class="move" style="--c:#62b8ff">
+              <p class="move__n mono">01</p>
+              <h3>Write the rules down</h3>
+              <p>A Copilot instructions file in one repo: your conventions, your test style, your no-go zones. <em>Check your gear.</em></p>
+              <button class="move__pick" type="button" data-move="1" aria-pressed="false">My Monday move</button>
+            </li>
+            <li class="move" style="--c:#ff5fae">
+              <p class="move__n mono">02</p>
+              <h3>Delegate one issue</h3>
+              <p>Something small and well scoped, given to the coding agent. Never dive alone: review the PR like a new teammate's. <em>You still say Go.</em></p>
+              <button class="move__pick" type="button" data-move="2" aria-pressed="false">My Monday move</button>
+            </li>
+            <li class="move" style="--c:#ffb35c">
+              <p class="move__n mono">03</p>
+              <h3>Measure flow</h3>
+              <p>Ask your team when they last had two uninterrupted hours. <em>Measure the waves, not the paddle.</em></p>
+              <button class="move__pick" type="button" data-move="3" aria-pressed="false">My Monday move</button>
+            </li>
+          </ol>
+          <p class="moves__out mono" id="moves-out" aria-live="polite"></p>
+          <p class="lead">Responsible adoption creates more value than speed alone.</p>
+        </div>
+      </div>
+
+      <div class="finale">
+        <div class="finale__bg">{{ loop(16, "Animated illustration: sunrise over the Brisbane River and the Story Bridge. Michelle, a laptop bag over her shoulder, walks Coda along the riverside path.", 1280, 720) }}</div>
+        <div class="finale__text">
+          <svg class="motif motif--finale" viewBox="0 0 600 80" aria-hidden="true">
+            <defs>
+              <linearGradient id="finale-grad" x1="0" x2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset=".5" stop-color="#ff7bd5"/><stop offset="1" stop-color="#4ff0ff"/></linearGradient>
+            </defs>
+            <path class="motif__base" d="M0 40 C30 40 40 22 70 22 S110 58 140 58 S180 22 210 22 S250 58 280 58 S320 22 350 22 S390 58 420 58 S460 22 490 22 S530 58 560 58 S600 40 600 40"/>
+            <path class="motif__run" pathLength="1000" d="M0 40 C30 40 40 22 70 22 S110 58 140 58 S180 22 210 22 S250 58 280 58 S320 22 350 22 S390 58 420 58 S460 22 490 22 S530 58 560 58 S600 40 600 40"/>
+          </svg>
+          <p class="kicker mono">From friction to flow</p>
+          <p class="finale__title">The future isn't AI replacing developers.<br><em>It's developers with AI.</em></p>
+          <p>Remember the window, late at night, with Coda asleep on the sill? This is the next morning. Sunrise on the river. Laptop in the bag. And Coda finally getting that walk.</p>
+          <p>That's what flow gives back. Not more hours of output. Fewer hours of paddling. Copilot is an accelerant: it makes you faster. It's also an amplifier. Thoughtful in, better outcomes out. Careless in, faster mistakes out.</p>
+          <p class="finale__call">Check your gear. Paddle out. <strong>You make the call.</strong></p>
+          <div class="finale__actions">
+            <button class="btn btn--primary" id="replay-open-2" type="button"><span aria-hidden="true">▶</span> Replay the talk</button>
+            <a class="btn btn--ghost" href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions">Write your instructions file</a>
+            <a class="btn btn--ghost" href="https://github.com/codess-aus">Demo code on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== THE THREADS (appendix) ===================== -->
+    <section class="appendix" id="threads" aria-labelledby="threads-h">
+      <p class="kicker mono">For the people who were in the room</p>
+      <h2 id="threads-h">Six threads ran through the <em>talk</em>.</h2>
+      <p class="appendix__lead">Each story was planted early and paid off later. Here's where each one surfaced across the fourteen acts.</p>
+      {% set threads = [
+        ("Coda", "#ffb35c", [1, 2, 14], "Asleep on the windowsill at night; introduced as chief morale officer; finally out for a walk at sunrise."),
+        ("Surfing", "#4ff0ff", [2, 3, 4, 5, 6, 7, 14], "Most of a session is the paddle out; friction is white water; flow is the wave; a faster board; and the closing line, paddle out."),
+        ("The leash", "#62b8ff", [6, 12], "Why you paddle out further, answered under water: why do cars have brakes? So they can go fast."),
+        ("The crash-test dummy", "#ffd34d", [9, 10, 11, 13], "Who isn't this dummy? Asked again in Validate, in the live demo review, and in Verify."),
+        ("Diving", "#3fd7c8", [11, 12, 14], "Check your gear in the demo; the mask and the guideline; never dive alone on Monday."),
+        ("Apollo 11", "#ff5fae", [13, 14], "Alarm 1202, a human says Go, and the close: you make the call.")
+      ] %}
+      <ul class="threads">
+        {% for name, color, acts, story in threads %}
+        <li class="thread" style="--c:{{ color }}">
+          <p class="thread__name">{{ name }}</p>
+          <svg class="thread__line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+            <line class="thread__rail" x1="20" y1="20" x2="980" y2="20"/>
+            <line class="thread__run" x1="{{ 20 + (acts[0] - 1) * 73.85 }}" y1="20" x2="{{ 20 + (acts[-1] - 1) * 73.85 }}" y2="20"/>
+          </svg>
+          <ol class="thread__acts" aria-label="Acts">
+            {% for a in range(1, 15) %}<li{% if a in acts %} class="on"{% endif %} style="--i:{{ a - 1 }}"><span class="sr-only">{% if a in acts %}Act {{ a }}{% endif %}</span></li>{% endfor %}
+          </ol>
+          <p class="thread__story">{{ story }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="mono threads__axis" aria-hidden="true"><span>Act 1</span><span>Act 14</span></p>
+    </section>
+
+    <!-- ===================== YOUR GUIDE (appendix) ===================== -->
+    <section class="appendix guide" id="guide" aria-labelledby="guide-h">
+      <figure class="art guide__art" data-tilt>
+        {{ art(3, "Illustration: Michelle, laughing, sits on the beach at night with a laptop, a surfboard behind her and Coda the dog at her side.", 1051, 1126, sizes="(max-width: 900px) 80vw, 34vw") }}
+      </figure>
+      <div class="guide__text">
+        <p class="kicker mono">Who was talking</p>
+        <h2 id="guide-h">Michelle <em>Sandford</em></h2>
+        <p class="lead">Azure Developer Engagement Lead, Microsoft ANZ.</p>
+        <p class="gold-line">Surfer. Builder. Coda's human.</p>
+        <p>Michelle spends her days helping developers go from <q>I wonder if…</q> to <q>look what I built.</q> All the demo code is on GitHub, ready to borrow. And Coda, chief morale officer, is the main reason she takes breaks, which turns out to matter more than you'd think.</p>
+        <ul class="links">
+          <li><a href="https://github.com/codess-aus">github.com/codess-aus</a></li>
+          <li><a href="https://scaling-guacamole.com">scaling-guacamole.com</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== SOURCES (appendix) ===================== -->
+    <section class="appendix" id="sources" aria-labelledby="sources-h">
+      <p class="kicker mono">Go deeper</p>
+      <h2 id="sources-h">Sources and further <em>reading</em>.</h2>
+      <ul class="sources">
+        <li><a href="https://www.fastcompany.com/944128/worker-interrupted-cost-task-switching">Worker, Interrupted: The Cost of Task Switching</a> · Fast Company interview with Gloria Mark, 2008. Where the 23-minute average comes from.</li>
+        <li><a href="https://doi.org/10.1145/1054972.1055017">No Task Left Behind? Examining the Nature of Fragmented Work</a> · Mark, González and Harris, CHI 2005.</li>
+        <li><a href="https://doi.org/10.1145/1357054.1357072">The Cost of Interrupted Work: More Speed and Stress</a> · Mark, Gudith and Klocke, CHI 2008.</li>
+        <li><a href="https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/">Research: quantifying GitHub Copilot's impact on developer productivity and happiness</a> · GitHub Blog, September 2022. The 73%, 87% and 55% figures.</li>
+        <li><a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions">Adding repository custom instructions for GitHub Copilot</a> · GitHub Docs. Monday move 01.</li>
+        <li><a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent">GitHub Copilot cloud agent</a> · GitHub Docs. The coding agent from the talk now goes by this name. Monday move 02.</li>
+        <li><a href="https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-pa.html">Apollo 11 program alarms</a> · NASA Apollo Lunar Surface Journal. The 1202 and 1201 story.</li>
+      </ul>
+      <p class="src">Figures labelled illustrative (the Flow meter and the paddle calculator) are storytelling devices, not measurements.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <svg viewBox="0 0 120 20" aria-hidden="true" class="foot__wave"><path d="M0 10 H14 L17 4 L20 16 L23 7 L26 13 L29 10 C40 10 42 4 52 4 S64 16 74 16 S86 4 96 4 S108 16 120 10"/></svg>
+    <p>From Friction to Flow · DDD Brisbane 2026 · Michelle Sandford, Microsoft</p>
+    <p><a href="{{ config.repo_url }}">Source on GitHub</a> · MIT License</p>
+  </footer>
+
+  <!-- ============ REPLAY: the whole deck, full screen, with recaps and optional narration ============ -->
+  <dialog id="replay" class="replay" aria-labelledby="replay-title">
+    <div class="replay__stage">
+      <div class="replay__frame"><img id="replay-img" src="" alt="" width="1600" height="896"></div>
+      <div class="replay__cap">
+        <p class="mono" id="replay-meta"></p>
+        <h2 id="replay-title">Replay the talk</h2>
+        <p id="replay-text"></p>
+      </div>
+    </div>
+    <div class="replay__bar"><span id="replay-progress"></span></div>
+    <div class="replay__controls">
+      <button class="icon-btn" id="r-prev" type="button" aria-label="Previous slide">◀</button>
+      <button class="icon-btn icon-btn--play" id="r-play" type="button" aria-label="Play">▶</button>
+      <button class="icon-btn" id="r-next" type="button" aria-label="Next slide">▶▶</button>
+      <label class="toggle"><input type="checkbox" id="r-narrate"> Narrate</label>
+      <label class="toggle" for="r-voice">Voice <select id="r-voice" aria-describedby="r-voice-status"></select></label>
+      <label class="toggle"><input type="checkbox" id="r-recap" checked> Recap</label>
+      <span class="mono" id="r-count"></span>
+      <button class="icon-btn" id="r-close" type="button" aria-label="Close replay">✕</button>
+    </div>
+    <p class="replay__status" id="r-voice-status" role="status"></p>
+  </dialog>
+
+  <script src="{{ base_url }}/js/flow.js?v={{ build_date_utc.strftime('%Y%m%d%H%M%S') }}" defer></script>
+</body>
+</html>
