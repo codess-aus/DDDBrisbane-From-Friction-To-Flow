@@ -90,7 +90,11 @@
         <li><a href="#guardrails" data-label="Guardrails"><span class="sr-only">Act 12: Guardrails</span></a></li>
         <li><a href="#go" data-label="Go"><span class="sr-only">Act 13: Go</span></a></li>
         <li><a href="#lull" data-label="Lull"><span class="sr-only">Act 14: The lull</span></a></li>
-        <li><a href="#sunrise" data-label="Sunrise"><span class="sr-only">Act 15: Sunrise</span></a></li>
+        <li><a href="#sunrise" data-label="Monday"><span class="sr-only">Act 15: Monday</span></a></li>
+        <li><a href="#finale" data-label="Sunrise"><span class="sr-only">Act 16: Sunrise</span></a></li>
+        <li><a href="#threads" data-label="Threads"><span class="sr-only">Act 17: Threads</span></a></li>
+        <li><a href="#guide" data-label="Who's talking"><span class="sr-only">Act 18: Who's talking</span></a></li>
+        <li><a href="#sources" data-label="Go deeper"><span class="sr-only">Act 19: Go deeper</span></a></li>
       </ol>
     </nav>
     <div class="hud__actions">
@@ -195,6 +199,12 @@
         <span class="pin pin--ping" style="--x:79%;--y:63%;--d:1.6s" aria-hidden="true"></span>
         <span class="pin pin--ping" style="--x:26%;--y:78%;--d:2.3s" aria-hidden="true"></span>
       </figure>
+    </section>
+
+    <!-- ===================== ACT 3b · THE PADDLE CALCULATOR (same act, own frame) ===================== -->
+    <section class="act act--calcframe" id="paddle-calc" aria-label="How long is your paddle?" data-same="friction"
+      data-title="Friction" data-slides="4" data-meter="6" data-word="white water" data-phase="Night" data-note="Coda is asleep" data-sky="0.12"
+      data-hue="335" data-energy="1.6" data-chaos="1" data-flow="0" data-under="0" data-dawn="0" data-cue="friction">
 
       <!-- Interactive set piece: interruptions per day versus time left for flow -->
       <div class="calc" id="calc">
@@ -512,8 +522,8 @@
     </section>
 
     <!-- ===================== ACT 15 · SUNRISE (Monday moves + finale) ===================== -->
-    <section class="act act--finale" id="sunrise" aria-labelledby="sunrise-h"
-      data-title="Sunrise" data-slides="16,17" data-meter="96" data-word="flow" data-phase="Sunrise" data-note="Walk time" data-sky="1"
+    <section class="act act--finale act--monday" id="sunrise" aria-labelledby="sunrise-h"
+      data-title="Monday" data-slides="16" data-meter="96" data-word="flow" data-phase="Sunrise" data-note="Walk time" data-sky="1"
       data-hue="32" data-energy="1" data-chaos="0" data-flow="1" data-under="0" data-dawn="1" data-cue="finale">
       <div class="monday">
         <figure class="banner banner--boards">
@@ -550,7 +560,12 @@
           <p class="lead">Responsible adoption creates more value than speed alone.</p>
         </div>
       </div>
+    </section>
 
+    <!-- ===================== ACT 16 · FROM FRICTION TO FLOW (finale) ===================== -->
+    <section class="act act--finale" id="finale" aria-labelledby="finale-h"
+      data-title="Sunrise" data-slides="17" data-meter="96" data-word="flow" data-phase="Sunrise" data-note="Walk time" data-sky="1"
+      data-hue="32" data-energy="1" data-chaos="0" data-flow="1" data-under="0" data-dawn="1" data-cue="finale">
       <div class="finale">
         <div class="finale__bg">{{ loop(17, "Animated illustration: sunrise over the Brisbane River and the Story Bridge. Michelle, a laptop bag over her shoulder, walks Coda along the riverside path.", 1280, 720) }}</div>
         <div class="finale__text">
@@ -561,7 +576,7 @@
             <path class="motif__base" d="M0 44 C150 44 200 34 300 34 S450 44 600 44"/>
             <path class="motif__run" pathLength="1000" d="M0 44 C150 44 200 34 300 34 S450 44 600 44"/>
           </svg>
-          <p class="kicker mono">From friction to flow</p>
+          <p class="kicker mono" id="finale-h">16 · From friction to flow</p>
           <p class="finale__title">The future isn't AI replacing developers.<br><em>It's developers with AI.</em></p>
           <p>Remember the window, late at night, with Coda asleep on the sill? This is the next morning. Sunrise on the river. Laptop in the bag. And Coda finally getting that walk.</p>
           <p>That's what flow gives back. Not more hours of output. Fewer hours of paddling. Copilot is an accelerant: it makes you faster. It's also an amplifier. Thoughtful in, better outcomes out. Careless in, faster mistakes out.</p>
@@ -576,17 +591,19 @@
     </section>
 
     <!-- ===================== THE THREADS (appendix) ===================== -->
-    <section class="appendix" id="threads" aria-labelledby="threads-h">
-      <p class="kicker mono">Threads</p>
+    <section class="appendix" id="threads" aria-labelledby="threads-h"
+      data-title="Threads" data-slides="" data-meter="96" data-word="flow" data-phase="Sunrise" data-note="Walk time" data-sky="1"
+      data-hue="32" data-energy="1" data-chaos="0" data-flow="1" data-under="0" data-dawn="1" data-cue="finale">
+      <p class="kicker mono">17 · Threads</p>
       <h2 id="threads-h">Six threads run through the <em>story</em>.</h2>
-      <p class="appendix__lead">Each one is planted early and pays off later. Here's where each one shows up across the fifteen acts.</p>
+      <p class="appendix__lead">Each one is planted early and pays off later. Here's where each one shows up across the sixteen acts.</p>
       {% set threads = [
-        ("Coda", "#ffb35c", [1, 2, 15], "Asleep on the windowsill at night; introduced as chief morale officer; finally out for a walk at sunrise."),
-        ("Surfing", "#4ff0ff", [2, 3, 4, 5, 6, 7, 14, 15], "Most of a session is the paddle out; friction is white water; flow is the wave; a faster board; the lull between sets; and the closing line, paddle out."),
+        ("Coda", "#ffb35c", [1, 2, 16], "Asleep on the windowsill at night; introduced as chief morale officer; finally out for a walk at sunrise."),
+        ("Surfing", "#4ff0ff", [2, 3, 4, 5, 6, 7, 14, 16], "Most of a session is the paddle out; friction is white water; flow is the wave; a faster board; the lull between sets; and the closing line, paddle out."),
         ("The leash", "#62b8ff", [6, 12], "Why you paddle out further, answered at the flags: why do cars have brakes? So they can go fast."),
         ("The crash-test dummy", "#ffd34d", [9, 10, 11, 13], "Who isn't this dummy? Asked again in Validate, in the demo review, and in Verify."),
         ("The flags", "#3fd7c8", [11, 12, 15], "Check your gear in the demo; stay between the flags; never surf alone on Monday."),
-        ("Apollo 11", "#ff5fae", [13, 15], "Alarm 1202, a human says Go, and the close: you make the call.")
+        ("Apollo 11", "#ff5fae", [13, 16], "Alarm 1202, a human says Go, and the close: you make the call.")
       ] %}
       <ul class="threads">
         {% for name, color, acts, story in threads %}
@@ -594,25 +611,27 @@
           <p class="thread__name">{{ name }}</p>
           <svg class="thread__line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
             <line class="thread__rail" x1="20" y1="20" x2="980" y2="20"/>
-            <line class="thread__run" x1="{{ 20 + (acts[0] - 1) * 68.57 }}" y1="20" x2="{{ 20 + (acts[-1] - 1) * 68.57 }}" y2="20"/>
+            <line class="thread__run"             x1="{{ 20 + (acts[0] - 1) * 64 }}" y1="20" x2="{{ 20 + (acts[-1] - 1) * 64 }}" y2="20"/>
           </svg>
           <ol class="thread__acts" aria-label="Acts">
-            {% for a in range(1, 16) %}<li{% if a in acts %} class="on"{% endif %} style="--i:{{ a - 1 }}"><span class="sr-only">{% if a in acts %}Act {{ a }}{% endif %}</span></li>{% endfor %}
+                        {% for a in range(1, 17) %}<li{% if a in acts %} class="on"{% endif %} style="--i:{{ a - 1 }}"><span class="sr-only">{% if a in acts %}Act {{ a }}{% endif %}</span></li>{% endfor %}
           </ol>
           <p class="thread__story">{{ story }}</p>
         </li>
         {% endfor %}
       </ul>
-      <p class="mono threads__axis" aria-hidden="true"><span>Act 1</span><span>Act 15</span></p>
+      <p class="mono threads__axis" aria-hidden="true"><span>Act 1</span><span>Act 16</span></p>
     </section>
 
     <!-- ===================== YOUR GUIDE (appendix) ===================== -->
-    <section class="appendix guide" id="guide" aria-labelledby="guide-h">
+    <section class="appendix guide" id="guide" aria-labelledby="guide-h"
+      data-title="Who's talking" data-slides="" data-meter="96" data-word="flow" data-phase="Sunrise" data-note="Walk time" data-sky="1"
+      data-hue="32" data-energy="1" data-chaos="0" data-flow="1" data-under="0" data-dawn="1" data-cue="finale">
       <figure class="art guide__art" data-tilt>
         {{ art(3, "Illustration: Michelle, laughing, sits on the beach at night with a laptop, a surfboard behind her and Coda the dog at her side.", 1051, 1126, sizes="(max-width: 900px) 80vw, 34vw") }}
       </figure>
       <div class="guide__text">
-        <p class="kicker mono">Who's talking</p>
+        <p class="kicker mono">18 · Who's talking</p>
         <h2 id="guide-h">Michelle <em>Sandford</em></h2>
         <p class="lead">Azure Developer Engagement Lead, Microsoft ANZ.</p>
         <p class="gold-line">Surfer. Builder. Coda's human.</p>
@@ -625,8 +644,10 @@
     </section>
 
     <!-- ===================== SOURCES (appendix) ===================== -->
-    <section class="appendix" id="sources" aria-labelledby="sources-h">
-      <p class="kicker mono">Go deeper</p>
+    <section class="appendix" id="sources" aria-labelledby="sources-h"
+      data-title="Go deeper" data-slides="" data-meter="96" data-word="flow" data-phase="Sunrise" data-note="Walk time" data-sky="1"
+      data-hue="32" data-energy="1" data-chaos="0" data-flow="1" data-under="0" data-dawn="1" data-cue="finale">
+      <p class="kicker mono">19 · Go deeper</p>
       <h2 id="sources-h">Sources and further <em>reading</em>.</h2>
       <ul class="sources">
         <li><a href="https://www.fastcompany.com/944128/worker-interrupted-cost-task-switching">Worker, Interrupted: The Cost of Task Switching</a> · Fast Company interview with Gloria Mark, 2008. Where the 23-minute average comes from.</li>
@@ -636,6 +657,9 @@
         <li><a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions">Adding repository custom instructions for GitHub Copilot</a> · GitHub Docs. Monday move 01.</li>
         <li><a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent">GitHub Copilot cloud agent</a> · GitHub Docs. The coding agent from the talk now goes by this name. Monday move 02.</li>
         <li><a href="https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-pa.html">Apollo 11 program alarms</a> · NASA Apollo Lunar Surface Journal. The 1202 and 1201 story.</li>
+        <li><a href="https://awesome-copilot.github.com/learning-hub/">Awesome Copilot Learning Hub</a> · Community-curated guides for getting more out of GitHub Copilot.</li>
+        <li><a href="https://learn.microsoft.com/en-us/training/browse/?terms=github%20copilot">GitHub Copilot Microsoft Learn Courses</a> · Free, self-paced training from Microsoft Learn.</li>
+        <li><a href="https://learn.github.com/credentials">GitHub Agentic Developer Courses</a> · GitHub Learn, including the GitHub Agentic AI Developer credential.</li>
       </ul>
       <p class="src">Figures labelled illustrative (the Flow meter and the paddle calculator) are storytelling devices, not measurements.</p>
     </section>
