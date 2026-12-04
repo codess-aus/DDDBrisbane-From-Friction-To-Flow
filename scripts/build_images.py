@@ -26,7 +26,7 @@ PANEL_EDGE = 0.478
 # Slides 8 and 15 put their text in a band across the bottom instead.
 BOTTOM_BAND = {8: 0.536, 15: 0.54}
 # Each GIF has an empty dark area on the left; trim it so the loop is all art.
-GIF_TRIM = {1: 0.30, 6: 0.22, 13: 0.30, 16: 0.0}
+GIF_TRIM = {1: 0.30, 6: 0.22, 16: 0.0}
 
 
 def save_webp(img, path, width, quality):

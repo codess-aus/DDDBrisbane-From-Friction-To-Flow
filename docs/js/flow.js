@@ -267,9 +267,9 @@
         shimmer: () => [1760, 2217.46, 2637, 3520].forEach((f, i) =>
           this.tone(f, { t: i * 0.09, dur: 0.9, vol: 0.025, wet: 0.8 })),
         dummy: () => { this.tone(98, { dur: 1.2, vol: 0.12, to: 60 }); this.tick(0.5); this.tick(0.9); },
-        dive: () => { for (let i = 0; i < 7; i++) this.bubble(i * 0.13 + Math.random() * 0.06, 0.045); },
+        surge: () => { this.swell(0, 0.1); for (let i = 0; i < 4; i++) this.bubble(0.3 + i * 0.25, 0.03); },
         gear: () => { this.tick(0); this.tick(0.12); this.drop(0.25, 0.05); },
-        deep: () => {
+        guard: () => {
           this.tone(110, { dur: 3, vol: 0.06, attack: 1, wet: 0.8 });
           for (let i = 0; i < 5; i++) this.bubble(0.4 + i * 0.22, 0.04);
         },
@@ -335,7 +335,7 @@
 
       // Springs pull each point to the line; pings push them away
       for (const p of pts) {
-        const ty = lineY(p.u, t) + Math.sin(p.u * 151 + t * 19 + p.j) * H * 0.04 * st.chaos;
+        const ty = lineY(p.u, t) + Math.sin(p.u * 151 + t * 5 + p.j) * H * 0.025 * st.chaos;
         p.vx += (p.u * W - p.x) * 0.09;
         p.vy += (ty - p.y) * 0.09;
         for (const r of rings) {
@@ -344,8 +344,8 @@
         }
         p.vx *= 0.8; p.vy *= 0.8;
         p.x += p.vx; p.y += p.vy;
-        if (st.chaos > 0.35 && Math.random() < st.chaos * 0.025 && foam.length < 600) {
-          foam.push({ x: p.x, y: p.y, vx: (Math.random() - 0.5) * 3, vy: -1 - Math.random() * 3.5, a: 1, c: 0 });
+        if (st.chaos > 0.35 &&         Math.random() < st.chaos * 0.012 && foam.length < 600) {
+                  foam.push({ x: p.x, y: p.y, vx: (Math.random() - 0.5) * 1.8, vy: -0.6 - Math.random() * 2, a: 1, c: 0 });
         }
         if (st.wave > 0.5 && Math.random() < st.wave * 0.012 && foam.length < 600) {
           foam.push({ x: p.x, y: p.y, vx: 0.6 + Math.random(), vy: -0.3 - Math.random(), a: 1, c: 1 });
@@ -544,9 +544,9 @@
       for (const p of parts) {
         if (f60) {
           const ang = Math.sin(p.y * 0.004 + t * 0.25 + p.ph * 0.2) * (0.6 - flow * 0.45);
-          p.x += (Math.cos(ang) * sp + (Math.random() - 0.5) * chaos * 3.2) * p.z * f60;
+          p.x += (Math.cos(ang) * sp +           (Math.random() - 0.5) * chaos * 1.3) * p.z * f60;
           p.y += (Math.sin(ang) * sp * 0.6 + Math.sin(t * 0.9 + p.ph + p.x * 0.01) * 0.25 * flow +
-            (Math.random() - 0.5) * chaos * 3.2 - under * (0.5 + p.z * 1.4)) * p.z * f60 - scrollDy * p.z * 0.3;
+                      (Math.random() - 0.5) * chaos * 1.3 - under * (0.5 + p.z * 1.4)) * p.z * f60 - scrollDy * p.z * 0.3;
           if (p.x > W + 10) p.x -= W + 20; else if (p.x < -10) p.x += W + 20;
           if (p.y < -10) p.y += H + 20; else if (p.y > H + 10) p.y -= H + 20;
         }
@@ -561,13 +561,13 @@
       }
 
       // 7. Friction: notification pings bloom across the sky
-      if (!reduced && chaos > 0.55 && Math.random() < dt * 2.2 * chaos) {
+      if (!reduced && chaos > 0.55 && Math.random() < dt * 0.9 * chaos) {
         pings.push({ x: Math.random() * W, y: H * (0.1 + Math.random() * 0.75), r: 2, a: 1 });
       }
       cx.lineWidth = 1.6;
       for (let i = pings.length - 1; i >= 0; i--) {
         const q = pings[i];
-        q.r += 90 * dt; q.a -= 0.9 * dt;
+        q.r += 55 * dt; q.a -= 0.5 * dt;
         if (q.a <= 0) { pings.splice(i, 1); continue; }
         cx.strokeStyle = `rgba(255,61,127,${q.a * 0.8})`;
         cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 6.283); cx.stroke();
@@ -1047,7 +1047,7 @@
     ["Who isn't this dummy?", "For decades, crash-test dummies were built around the average man. The tests passed, just not for everyone. A passing test only covers the people you thought of. So when Copilot drafts the tests, ask the question that echoes through the rest of the talk: who isn't this dummy?"],
     ["A stuck task becomes momentum", "An unfamiliar repo and a change you've been avoiding turned into one loop: explore, clarify, generate, validate, ship. Copilot explained the code, drafted the change and the tests, and wrote the pull request description. The human still owned the architecture, the review, and security. Copilot amplified the expertise. It didn't replace it."],
     ["Check your gear", "A repository instructions file teaches Copilot your stack, conventions, test style and no-go zones once, so it follows them every time. The demo: add the file, ask agent mode for a small, real change, watch it follow your rules, then review the diff like a pull request, and reject at least one suggestion."],
-    ["Trust what brings you back", "Divers don't go deep because they're fearless. They go deep because they trust the system that brings them back. Check your gear, never dive alone, come up slowly. In an organisation, that means security, compliance, governance and quality stay on. Copilot isn't accountable; you are. Why do cars have brakes? So they can go fast."],
+    ["Trust what brings you back", "Surfers don't paddle out because they're fearless. They paddle out because they trust the system that brings them back. Check your gear, swim between the flags, never surf alone. In an organisation, that means security, compliance, governance and quality stay on. Copilot isn't accountable; you are. Why do cars have brakes? So they can go fast."],
     ["A human still says Go", "July 1969. Apollo 11 is descending to the Moon when alarm 1202 fires. Margaret Hamilton's team had built software that shed low-priority work to protect the landing, and a 26-year-old guidance officer, Steve Bales, called Go. The software protected the focus; a human made the call. Accelerate, verify, own."],
     ["Three moves for Monday", "Write the rules down in a Copilot instructions file. Delegate one small, well-scoped issue to the coding agent, and review the pull request like a new teammate's. And measure flow: ask your team when they last had two uninterrupted hours. Measure the waves, not the paddle."],
     ["Developers with AI", "Sunrise on the river, laptop in the bag, and Coda finally getting that walk. That's what flow gives back: not more hours of output, but fewer hours of paddling. The future isn't AI replacing developers. It's developers with AI. Check your gear. Paddle out. You make the call."],
