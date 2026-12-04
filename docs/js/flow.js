@@ -965,6 +965,23 @@
     setMove(btn.getAttribute("aria-pressed") === "true" ? 0 : +btn.dataset.move, true)));
 
   /* =======================================================================
+     THEME TOGGLE · light (dawn) / dark (night)
+     ======================================================================= */
+  const themeBtn = $("#theme-toggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  function setTheme(t, save) {
+    document.documentElement.dataset.theme = t;
+    const light = t === "light";
+    themeBtn.setAttribute("aria-pressed", String(light));
+    themeBtn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+    if (themeMeta) themeMeta.setAttribute("content", light ? "#eaf6fb" : "#06051f");
+    if (save) store.set("fff-theme", t);
+  }
+  setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark", false);
+  themeBtn.addEventListener("click", () =>
+    setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light", true));
+
+  /* =======================================================================
      SOUND TOGGLE
      ======================================================================= */
   const soundBtn = $("#sound-toggle");

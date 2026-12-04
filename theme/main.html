@@ -20,7 +20,15 @@
   <link rel="preload" as="image" href="{{ base_url }}/img/loop-01.webp" media="(min-width: 701px)">
   <link rel="stylesheet" href="{{ base_url }}/css/flow.css?v={{ build_date_utc.strftime('%Y%m%d%H%M%S') }}">
   <!-- Swap no-js for js before first paint so reveal styles only apply when scripts can undo them. -->
-  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <script>
+    document.documentElement.classList.replace("no-js", "js");
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("fff-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
 <body>
 {#- Text-free art crop with a 640px mobile variant. -#}
@@ -87,6 +95,9 @@
     <div class="hud__actions">
       <button class="icon-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Sound is off. Turn sound on">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" class="spk"/><path d="M16.5 8.5c1.6 1.9 1.6 5.1 0 7M19 6c3 3.3 3 8.7 0 12" class="waves"/><path d="M16 9l6 6M22 9l-6 6" class="mute"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
       </button>
       <button class="btn btn--small" id="replay-open" type="button" aria-label="Replay the talk"><span aria-hidden="true">▶</span> Replay<span class="hide-sm"> the talk</span></button>
     </div>
