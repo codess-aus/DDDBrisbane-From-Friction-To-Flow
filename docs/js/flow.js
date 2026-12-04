@@ -431,11 +431,11 @@
     const S = { hue: 255, energy: 0.8, chaos: 0.25, flow: 0.2, under: 0, dawn: 0 }; // current, eased
     const T = { ...S };                                                                   // target
     const parts = [], stars = [], pings = [];
-    // Ribbon colours: cyan, magenta and violet, pulled towards the act's hue
-    const RIB = [
-      { y: 0.3, a: 0.06, f: 0.8, s: 0.25, p: 0, hue: 188 },
-      { y: 0.42, a: 0.08, f: 0.55, s: -0.18, p: 2, hue: 315 },
-      { y: 0.22, a: 0.05, f: 1.2, s: 0.33, p: 4, hue: 255 },
+    // Glow pools: cyan, magenta and violet, pulled towards the act's hue. Speeds are radians per second.
+    const GLOW = [
+      { x: 0.22, y: 0.3, r: 0.55, s: 0.05, p: 0, hue: 188 },
+      { x: 0.78, y: 0.45, r: 0.6, s: -0.04, p: 2, hue: 315 },
+      { x: 0.5, y: 0.78, r: 0.5, s: 0.035, p: 4, hue: 255 },
     ];
     let W = 0, H = 0, lastScroll = scrollY;
 
@@ -514,28 +514,23 @@
         cx.fillRect(0, 0, W, H);
       }
 
-      // 5. Aurora ribbons: smooth with flow, torn and jagged with friction
-      const ribA = (1 - under * 0.7) * (0.55 + energy * 0.25);
-      RIB.forEach((r, i) => {
-        const base = H * r.y, amp = H * r.a * (0.6 + energy * 0.4);
-        let rh = lerpHue(r.hue, hue, 0.3);
-        rh = lerpHue(rh, 338, chaos * 0.55);
-        rh = lerpHue(rh, 30 + i * 15, dawn * 0.5);
-        cx.beginPath();
-        for (let x = -20; x <= W + 20; x += 14) {
-          const u = x / W;
-          let y = base + Math.sin(u * r.f * 6.283 + t * r.s + r.p) * amp + Math.sin(u * 13 + t * 0.7 + i) * amp * 0.25;
-          y += chaos * H * 0.05 * Math.sin(u * 61 + t * 9 + i * 2) * Math.sin(u * 17 - t * 5);
-          if (x === -20) cx.moveTo(x, y); else cx.lineTo(x, y);
-        }
-        cx.strokeStyle = `hsla(${rh},90%,60%,${(0.05 + flow * 0.05) * ribA})`;
-        cx.lineWidth = 60 + i * 26;
-        cx.stroke();
-        cx.strokeStyle = `hsla(${rh},95%,72%,${(0.09 + flow * 0.14) * ribA})`;
-        cx.lineWidth = 2.5;
-        cx.stroke();
+      // 5. Bioluminescent glow: huge, soft pools of light that drift and breathe very slowly.
+      //    No lines at all. Friction only cools and dims them; it never makes them move faster.
+      const glowA = (1 - under * 0.6) * (0.5 + energy * 0.3) * (1 - chaos * 0.35);
+      GLOW.forEach((r, i) => {
+        let gh = lerpHue(r.hue, hue, 0.3);
+        gh = lerpHue(gh, 338, chaos * 0.4);
+        gh = lerpHue(gh, 30 + i * 15, dawn * 0.5);
+        const x = W * (r.x + Math.sin(t * r.s + r.p) * 0.07);
+        const y = H * (r.y + Math.cos(t * r.s * 0.8 + r.p * 1.3) * 0.05);
+        const rad = Math.max(W, H) * r.r * (1 + Math.sin(t * 0.09 + r.p) * 0.06);
+        const breathe = 0.75 + 0.25 * Math.sin(t * 0.11 + r.p * 2);
+        const gg = cx.createRadialGradient(x, y, 0, x, y, rad);
+        gg.addColorStop(0, `hsla(${gh},85%,62%,${(0.07 + flow * 0.07) * glowA * breathe})`);
+        gg.addColorStop(1, `hsla(${gh},85%,62%,0)`);
+        cx.fillStyle = gg;
+        cx.fillRect(0, 0, W, H);
       });
-
       // 6. Particles: drift with the current, jitter with friction, rise as bubbles under water.
       //    Each depth layer also parallaxes against the page scroll.
       const sp = (0.15 + flow * 1.1) * energy;

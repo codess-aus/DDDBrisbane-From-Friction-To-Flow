@@ -305,8 +305,8 @@ p { margin: 0 0 1.1rem; }
 .title { font: 800 clamp(3.4rem, 9.4vw, 8.6rem)/.9 var(--display); letter-spacing: -.035em; margin: 0 0 1.4rem; }
 .title__line { display: block; }
 .motif { display: block; width: min(520px, 92%); height: auto; overflow: visible; margin: .4rem 0 1.4rem; }
-.motif__base { fill: none; stroke: url(#motif-grad); stroke-width: 2; opacity: .28; }
-.motif__run { fill: none; stroke: url(#motif-grad); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 150 1000; stroke-dashoffset: 1150; filter: drop-shadow(0 0 5px #ff6fdc) drop-shadow(0 0 12px #4ff0ff); animation: run 8s linear infinite; }
+.motif__base { fill: none; stroke: url(#motif-grad); stroke-width: 1; opacity: .3; }
+.motif__run { fill: none; stroke: url(#motif-grad); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 260 1000; stroke-dashoffset: 1260; filter: drop-shadow(0 0 4px #4ff0ff); animation: run 26s ease-in-out infinite; }
 @keyframes run { to { stroke-dashoffset: 0; } }
 .chips { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; padding: 0; margin: 1.4rem 0 2rem; }
 .chips li { padding: .45rem .85rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(8, 6, 36, .5); backdrop-filter: blur(6px); font-size: .85rem; color: var(--muted); }
