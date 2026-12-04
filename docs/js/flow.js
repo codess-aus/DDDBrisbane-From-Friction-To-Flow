@@ -1308,15 +1308,16 @@
     const secs = fitSections();
     if (innerWidth <= 900) {
       root.classList.remove("fit-on");
-      secs.forEach((s) => { s.classList.remove("fit"); s.style.removeProperty("--fz"); });
+      secs.forEach((s) => { s.classList.remove("fit"); s.style.removeProperty("--fz"); s.style.marginBottom = ""; });
       return;
     }
     const vh = innerHeight;
     root.classList.add("fit-on");
     secs.forEach((s) => {
       s.classList.add("fit", "measuring");
+      s.style.marginBottom = "";
       s.style.setProperty("--fz", "1");
-      const h1 = s.getBoundingClientRect().height;
+      const h1 = s.offsetHeight;
       let fz = 1;
       if (h1 > vh) {
         let lo = FZ_MIN, hi = 1;
@@ -1324,12 +1325,14 @@
         for (let n = 0; n < 8; n++) {
           const mid = (lo + hi) / 2;
           s.style.setProperty("--fz", mid.toFixed(4));
-          if (s.getBoundingClientRect().height <= vh - 1) { fz = mid; lo = mid; } else hi = mid;
+          if (s.offsetHeight * mid <= vh - 1) { fz = mid; lo = mid; } else hi = mid;
         }
         fz = Math.floor(fz * 1000) / 1000;
       }
       s.classList.remove("measuring");
       s.style.setProperty("--fz", String(fz));
+      // The scaled box still occupies its unscaled height in layout, so pull the following frame up
+      if (fz < 1) s.style.marginBottom = -(s.offsetHeight * (1 - fz)).toFixed(2) + "px";
     });
   }
   let fitTimer = 0;
