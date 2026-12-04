@@ -332,6 +332,9 @@ p { margin: 0 0 1.1rem; }
 .bignum { display: flex; align-items: baseline; gap: .6rem; margin: .4rem 0 .2rem; }
 .bignum b { font: 800 clamp(5rem, 13vw, 9.5rem)/.85 var(--display); letter-spacing: -.04em; background: linear-gradient(180deg, #fff 10%, var(--hot) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 30px rgba(255, 61, 127, .6)); font-variant-numeric: tabular-nums; }
 .bignum span { font: 700 clamp(1.6rem, 3vw, 2.4rem) var(--display); color: var(--hot); }
+.bignum--pair { gap: .9rem; }
+.bignum--pair b { font-size: clamp(3.5rem, 8vw, 6rem); }
+.bignum--pair span:last-child { font-size: clamp(1.1rem, 2vw, 1.5rem); }
 .bignum__cap { color: var(--muted); max-width: 32rem; }
 .frictions { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: .1rem; }
 .frictions li { padding: .75rem 0 .75rem 1.6rem; border-top: 1px solid var(--line); position: relative; color: var(--muted); }
@@ -554,7 +557,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .js .thread__run { stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 2s var(--ease); }
 .js .is-in .thread__run { stroke-dashoffset: 0; }
 .thread__acts { position: relative; list-style: none; margin: 0; padding: 0; }
-.thread__acts li { position: absolute; top: 50%; left: calc(2% + var(--i) * 96% / 15); width: 8px; height: 8px; border-radius: 50%; transform: translate(-50%, -50%); background: rgba(255, 255, 255, .18); }
+.thread__acts li { position: absolute; top: 50%; left: calc(2% + var(--i) * 96% / 16); width: 8px; height: 8px; border-radius: 50%; transform: translate(-50%, -50%); background: rgba(255, 255, 255, .18); }
 .thread__acts li.on { width: 14px; height: 14px; background: var(--bg); border: 3px solid var(--c); box-shadow: 0 0 12px var(--c); }
 .thread__story { grid-column: 2; margin: .2rem 0 0; color: var(--muted); font-size: .92rem; }
 .threads__axis { display: flex; justify-content: space-between; margin: 0 0 0 12.4rem; font-size: .7rem; color: var(--faint); }

@@ -23,10 +23,11 @@ ASSETS = ROOT / "docs" / "assets"
 # Most slides keep their text in a dark panel on the left 47.3% of the frame,
 # so the art crop starts just past that edge (a little margin hides the seam).
 PANEL_EDGE = 0.478
-# Slides 8 and 16 put their text in a band across the bottom instead.
-BOTTOM_BAND = {8: 0.536, 16: 0.544}
-# Each GIF has an empty dark area on the left; trim it so the loop is all art.
-GIF_TRIM = {1: 0.30, 6: 0.22, 17: 0.0}
+# Slides 8 and 17 put their text in a band across the bottom instead.
+BOTTOM_BAND = {8: 0.536, 17: 0.544}
+# Some GIFs have an empty dark area on the left; trim it so the loop is all art.
+GIF_TRIM = {1: 0.30, 2: 0.30, 6: 0.22, 10: 0.30, 11: 0.30, 12: 0.30,
+            15: 0.30, 18: 0.0}
 
 
 def save_webp(img, path, width, quality):
