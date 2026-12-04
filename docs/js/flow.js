@@ -1071,8 +1071,10 @@
     ["Humans make the call", "July 1969. Apollo 11 is descending to the Moon when alarm 1202 fires. Margaret Hamilton's team had built software that shed low-priority work to protect the landing, and a 26-year-old guidance officer, Steve Bales, called Go. Nobody lands on the Moon alone. It took a whole team. Agents can do the work. A human still says Go."],
     ["Rest on purpose", "If a human still says Go, then all day, every day, I'm the one saying Go. AI took the boring work, and the boring work was where my brain rested. Removing friction is great, but it puts more of the responsibility on us to look after our own heads. Don't eat all the dopamine. Copilot gave you back the time. Give some of it back to yourself."],
     ["Three moves for Monday", "Write the rules down. Delegate one issue. Protect the lull. And ask your team two questions: when did you last get two hours of focus, and when did you last take a real break? Responsible adoption creates more value than speed alone."],
-    ["Developers with AI", "Sunrise on the river, laptop in the bag, and Coda finally getting that walk. That walk isn't the reward for finishing. It's part of the job now. The future isn't AI replacing developers. It's developers with AI, and teams that are more ambitious, not smaller. Paddle less. Ride more. Rest between sets. Thank you, DDD Brisbane."],
-  ].map(([title, text], i) => ({ n: i + 1, title, text, act: (SCENES.find((s) => s.slides.includes(i + 1)) || SCENES[0]).title }));
+    ["Developers with AI", "Sunrise on the river, laptop in the bag, and Coda finally getting that walk. That walk isn't the reward for finishing. It's part of the job now. The future isn't AI replacing developers. It's developers with AI, and teams that are more ambitious, not smaller.     Paddle less. Ride more. Rest between sets. Thank you, DDD Brisbane. You can find everything again at aka.ms/DDDBrisbane."],
+        ["Please give me feedback", "If this was useful, please leave feedback at dddbrisbane.com/feedback. Everyone who does goes in the prize draw."],
+        ["Thank you to our sponsors", "DDD Brisbane wouldn't happen without its sponsors: Octopus Deploy, Pinch, Umbraco, VALD, Arinco, Everything Open, Seq, SixPivot, Twilio and Vale Partners. Thank you."],
+      ].map(([title, text], i) => ({ n: i + 1, title, text, act: i >= 18 ? "Thank you" : (SCENES.find((s) => s.slides.includes(i + 1)) || SCENES[0]).title }));
 
   const R = {
     dlg: $("#replay"), img: $("#replay-img"), meta: $("#replay-meta"), title: $("#replay-title"),

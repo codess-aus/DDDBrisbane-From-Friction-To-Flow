@@ -44,6 +44,9 @@ def build_slides():
         img = Image.open(png).convert("RGB")
         save_webp(img, OUT / f"slide-{n:02}.webp", 1600, 80)
         save_webp(img, OUT / f"slide-{n:02}-800.webp", 800, 74)
+        if n > 18:
+            # Feedback and sponsor slides only appear in Replay.
+            continue
 
         # Text-free crop: drop the left text panel, or the bottom band.
         w, h = img.size
