@@ -1297,6 +1297,46 @@
   // The cold open plays once per visit, and never when arriving at a deep link
   let seen = false;
   try { seen = sessionStorage.getItem("fff-intro") === "1"; } catch { /* ignore */ }
+  // Space / arrows / PageUp / PageDown move one frame at a time. Each act has a stop at its top;
+  // an act taller than the screen gets evenly spaced extra stops, so no step is tiny or skipped.
+  (function pager() {
+    const topOf = (el) => el.getBoundingClientRect().top + window.scrollY;
+    const offset = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 72;
+    const stops = () => {
+      const off = offset(), view = window.innerHeight - off;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const out = [0];
+      document.querySelectorAll("main > section").forEach((s) => {
+        const top = topOf(s) - off, h = s.offsetHeight;
+        const n = h > view * 1.08 ? Math.ceil(h / view) : 1;
+        const step = n > 1 ? (h - view) / (n - 1) : 0;
+        for (let k = 0; k < n; k++) out.push(Math.round(top + k * step));
+      });
+      out.push(Math.round(max));
+      const sorted = [...new Set(out.map((v) => Math.min(Math.max(v, 0), max)))].sort((x, y) => x - y);
+      // Drop stops that would make a near-pointless nudge, but always keep the very end
+      const kept = sorted.filter((v, i) => i === 0 || v - sorted[i - 1] > view * 0.3);
+      if (kept[kept.length - 1] !== sorted[sorted.length - 1]) kept.push(sorted[sorted.length - 1]);
+      return kept;
+    };
+    const NATIVE = new Set(["BUTTON", "INPUT", "SELECT", "TEXTAREA", "A", "SUMMARY"]);
+    document.addEventListener("keydown", (e) => {
+      if (!introDone || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (document.querySelector("dialog[open]")) return;
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      if (NATIVE.has(tag) && (e.key === " " || e.key.startsWith("Arrow"))) return;
+      const k = e.key;
+      let dir = 0;
+      if ((k === " " && !e.shiftKey) || k === "PageDown" || k === "ArrowDown") dir = 1;
+      else if ((k === " " && e.shiftKey) || k === "PageUp" || k === "ArrowUp") dir = -1;
+      else return;
+      const y = window.scrollY, s = stops(), slack = 8;
+      const target = dir > 0 ? s.find((v) => v > y + slack) : [...s].reverse().find((v) => v < y - slack);
+      if (target === undefined) return;
+      e.preventDefault();
+      window.scrollTo({ top: target, behavior: reduced ? "auto" : "smooth" });
+    });
+  })();
   onScroll();
   if (!intro || seen || location.hash || reduced) {
     if (intro) intro.hidden = true;

@@ -179,10 +179,10 @@ main, .foot { position: relative; z-index: 2; }
 .meter[data-mood="gold"] #meter-word { color: var(--gold); }
 
 /* ---------- Acts: shared ---------- */
-.act { position: relative; min-height: 100vh; padding: clamp(6.5rem, 13vh, 9rem) clamp(1.25rem, 5vw, 5rem); }
+.act { position: relative; min-height: 100vh; padding: clamp(5.5rem, 11vh, 8rem) clamp(1.25rem, 5vw, 5rem) clamp(2.5rem, 7vh, 6rem); }
 .act__text { position: relative; z-index: 2; max-width: 40rem; }
 .kicker { margin: 0 0 1rem; font-size: .76rem; letter-spacing: .24em; text-transform: uppercase; color: var(--pink); text-shadow: 0 0 14px rgba(255, 111, 220, .5); }
-h2 { font: 800 clamp(2.3rem, 5vw, 4.4rem)/1.03 var(--display); letter-spacing: -.025em; margin: 0 0 1.4rem; text-wrap: balance; }
+h2 { font: 800 clamp(2rem, min(5vw, 7.5vh), 4.4rem)/1.03 var(--display); letter-spacing: -.025em; margin: 0 0 1.4rem; text-wrap: balance; }
 h2 em, .finale__title em {
   font-style: normal; background: linear-gradient(95deg, var(--cyan), #a7b0ff 50%, var(--pink)); -webkit-background-clip: text; background-clip: text;
   color: transparent; filter: drop-shadow(0 0 20px rgba(79, 240, 255, .35));
@@ -222,6 +222,9 @@ p { margin: 0 0 1.1rem; }
   transition: transform .5s var(--ease), box-shadow .6s;
 }
 .art img { width: 100%; transform-origin: 60% 40%; }
+/* Keep each picture within one screen so an act can fit without scrolling */
+.act--split > .art { justify-self: center; width: fit-content; max-width: 100%; }
+.act--split > .art img { width: auto; max-width: 100%; max-height: calc(100vh - 15rem); max-height: calc(100svh - 15rem); display: block; }
 .is-in .art img { animation: kenburns 26s ease-in-out infinite alternate; }
 @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.1) translate(-1.6%, -1.2%); } }
 .art::after {
@@ -372,7 +375,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .callout p:last-child { margin: 0; }
 
 /* Full-bleed acts (the wave, guardrails) */
-.act--full { display: flex; align-items: center; overflow: hidden; min-height: 110vh; }
+.act--full { display: flex; align-items: center; overflow: hidden; min-height: 100vh; }
 .full__bg { position: absolute; inset: 0 0 0 22%; z-index: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
 .full__bg picture, .full__bg img { width: 100%; height: 100%; }
 .full__bg img { object-fit: cover; object-position: 60% 50%; animation: drift 30s ease-in-out infinite alternate; }
