@@ -4,11 +4,11 @@
 
 **Live:** https://codess-aus.github.io/DDDBrisbane-From-Friction-To-Flow/
 
-This is a cinematic, scroll-driven companion guide for people who saw the talk. It covers the same story (night, the paddle out, the wave, the leash, the crash-test dummy, check your gear, Go, sunrise), with a living sky, an ambient soundtrack you can switch on, interactive moments and a full-screen **Replay the talk** mode that steps through the 17 slides with recaps.
+This is a cinematic, scroll-driven companion guide for people who saw the talk. It covers the same story (night, the paddle out, the wave, the leash, the crash-test dummy, check your gear, Go, sunrise), with a living sky, an ambient soundtrack you can switch on, interactive moments and a full-screen **Replay the talk** mode that steps through the 18 slides with recaps.
 
 | Path | What it is |
 |---|---|
-| `theme/main.html` | The whole page: cold open, HUD, 16 acts, appendix and Replay dialog |
+| `theme/main.html` | The whole page: cold open, HUD, 17 acts, appendix and Replay dialog |
 | `docs/css/flow.css` | Look and motion (reveals, Flow meter, responsive and reduced-motion rules) |
 | `docs/js/flow.js` | The engine: canvas world, scroll scenes, Web Audio, calculator, Flow × Trust, Monday moves, Replay |
 | `docs/assets/` | Original slide PNGs and animated GIFs used to generate the web images |
@@ -68,7 +68,7 @@ Surf safety	Slide 12: checking your gear in the demo; slide 13: the rip and the 
 Apollo 11	Slide 14: a human still says Go	Slide 15, then the close: "You make the call"
 Slide 1 · From Friction to Flow (cover)
 0:00–1:00 · 1 min
-On screen: DDD BRISBANE 2026 · From Friction to Flow · Copilot, focus, and the trust that makes speed worth having
+On screen: DDD BRISBANE 2026 · From Friction to Flow · Catch more waves without wiping out
 Image: Michelle coding at a window over the Brisbane River and Story Bridge at night, Coda asleep on the sill
 Moving version: the city lights twinkle. (separate GIF file)
 

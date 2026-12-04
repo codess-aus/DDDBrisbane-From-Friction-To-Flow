@@ -1,7 +1,7 @@
 # MkDocs config: the whole site is one cinematic page rendered by the custom
 # theme in ./theme/main.html. No stock theme is used.
 site_name: From Friction to Flow · DDD Brisbane 2026 companion
-site_description: The companion guide to Michelle Sandford's DDD Brisbane 2026 talk. Copilot, focus, and the trust that makes speed worth having.
+site_description: The companion guide to Michelle Sandford's DDD Brisbane 2026 talk. Catch more waves without wiping out.
 site_url: https://codess-aus.github.io/DDDBrisbane-From-Friction-To-Flow/
 site_author: Michelle Sandford
 repo_url: https://github.com/codess-aus/DDDBrisbane-From-Friction-To-Flow
