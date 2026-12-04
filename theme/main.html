@@ -89,7 +89,8 @@
         <li><a href="#gear" data-label="Check your gear"><span class="sr-only">Act 11: Check your gear</span></a></li>
         <li><a href="#guardrails" data-label="Guardrails"><span class="sr-only">Act 12: Guardrails</span></a></li>
         <li><a href="#go" data-label="Go"><span class="sr-only">Act 13: Go</span></a></li>
-        <li><a href="#sunrise" data-label="Sunrise"><span class="sr-only">Act 14: Sunrise</span></a></li>
+        <li><a href="#lull" data-label="Lull"><span class="sr-only">Act 14: The lull</span></a></li>
+        <li><a href="#sunrise" data-label="Sunrise"><span class="sr-only">Act 15: Sunrise</span></a></li>
       </ol>
     </nav>
     <div class="hud__actions">
@@ -489,19 +490,40 @@
       </figure>
     </section>
 
-    <!-- ===================== ACT 14 · SUNRISE (Monday moves + finale) ===================== -->
+    <!-- ===================== ACT 14 · THE LULL ===================== -->
+    <section class="act act--split" id="lull" aria-labelledby="lull-h"
+      data-title="The lull" data-slides="15" data-meter="60" data-word="resting" data-phase="Dawn" data-note="Coda is up" data-sky="0.92"
+      data-hue="200" data-energy="0.7" data-chaos="0" data-flow="0.8" data-under="0" data-dawn="0.6" data-cue="lull">
+      <div class="act__text">
+        <p class="kicker mono">14 · Between sets</p>
+        <h2 id="lull-h">Flow needs a <em class="gold">lull</em>.</h2>
+        <p>AI took the boring work. The boring work was also where our brains rested.</p>
+        <p>Surfers don't ride every wave. They sit on the board between sets and let the water reset them. Decision fatigue is real, and it builds when every minute is a decision.</p>
+        <ul class="avo">
+          <li><b>Step away</b> Leave the screen for a few minutes.</li>
+          <li><b>Move and breathe</b> Stretch, walk, look at something far away.</li>
+          <li><b>Refuel</b> Drink water. Don't eat all the dopamine.</li>
+        </ul>
+        <p class="lead"><strong>Take the lull on purpose.</strong></p>
+      </div>
+      <figure class="art" data-tilt>
+        {{ art(15, "Illustration: a red-haired surfer sits on her board in calm water between sets, looking out at the horizon, with the words Flow needs a lull.", 755, 828) }}
+      </figure>
+    </section>
+
+    <!-- ===================== ACT 15 · SUNRISE (Monday moves + finale) ===================== -->
     <section class="act act--finale" id="sunrise" aria-labelledby="sunrise-h"
-      data-title="Sunrise" data-slides="15,16" data-meter="96" data-word="flow" data-phase="Sunrise" data-note="Walk time" data-sky="1"
+      data-title="Sunrise" data-slides="16,17" data-meter="96" data-word="flow" data-phase="Sunrise" data-note="Walk time" data-sky="1"
       data-hue="32" data-energy="1" data-chaos="0" data-flow="1" data-under="0" data-dawn="1" data-cue="finale">
       <div class="monday">
         <figure class="banner banner--boards">
-          {{ art(15, "Illustration: three surfboards, blue, pink and orange, stand upright in the sand against a blazing sunrise.", 1600, 485, sizes="100vw") }}
+          {{ art(16, "Illustration: three surfboards, blue, pink and orange, stand upright in the sand against a blazing sunrise.", 1600, 485, sizes="100vw") }}
           <span class="board-glow" style="--x:63.2%" data-board="1" aria-hidden="true"></span>
           <span class="board-glow" style="--x:73.6%" data-board="2" aria-hidden="true"></span>
           <span class="board-glow" style="--x:83.8%" data-board="3" aria-hidden="true"></span>
         </figure>
         <div class="act__text monday__text">
-          <p class="kicker mono">14 · Before next week</p>
+          <p class="kicker mono">15 · Before next week</p>
           <h2 id="sunrise-h">Three moves for <em class="gold">Monday</em>.</h2>
           <p>Every one of them keeps you in control. Take ten seconds and pick the one you'll do first.</p>
           <ol class="moves">
@@ -519,8 +541,8 @@
             </li>
             <li class="move" style="--c:#ffb35c">
               <p class="move__n mono">03</p>
-              <h3>Measure flow</h3>
-              <p>Ask your team when they last had two uninterrupted hours. <em>Measure the waves, not the paddle.</em></p>
+              <h3>Protect the lull</h3>
+              <p>Step away. Move, breathe, drink water. Put breaks in the calendar, every day. <em>Take the lull on purpose.</em></p>
               <button class="move__pick" type="button" data-move="3" aria-pressed="false">My Monday move</button>
             </li>
           </ol>
@@ -530,7 +552,7 @@
       </div>
 
       <div class="finale">
-        <div class="finale__bg">{{ loop(16, "Animated illustration: sunrise over the Brisbane River and the Story Bridge. Michelle, a laptop bag over her shoulder, walks Coda along the riverside path.", 1280, 720) }}</div>
+        <div class="finale__bg">{{ loop(17, "Animated illustration: sunrise over the Brisbane River and the Story Bridge. Michelle, a laptop bag over her shoulder, walks Coda along the riverside path.", 1280, 720) }}</div>
         <div class="finale__text">
           <svg class="motif motif--finale" viewBox="0 0 600 80" aria-hidden="true">
             <defs>
@@ -557,14 +579,14 @@
     <section class="appendix" id="threads" aria-labelledby="threads-h">
       <p class="kicker mono">For the people who were in the room</p>
       <h2 id="threads-h">Six threads ran through the <em>talk</em>.</h2>
-      <p class="appendix__lead">Each story was planted early and paid off later. Here's where each one surfaced across the fourteen acts.</p>
+      <p class="appendix__lead">Each story was planted early and paid off later. Here's where each one surfaced across the fifteen acts.</p>
       {% set threads = [
-        ("Coda", "#ffb35c", [1, 2, 14], "Asleep on the windowsill at night; introduced as chief morale officer; finally out for a walk at sunrise."),
-        ("Surfing", "#4ff0ff", [2, 3, 4, 5, 6, 7, 14], "Most of a session is the paddle out; friction is white water; flow is the wave; a faster board; and the closing line, paddle out."),
+        ("Coda", "#ffb35c", [1, 2, 15], "Asleep on the windowsill at night; introduced as chief morale officer; finally out for a walk at sunrise."),
+        ("Surfing", "#4ff0ff", [2, 3, 4, 5, 6, 7, 14, 15], "Most of a session is the paddle out; friction is white water; flow is the wave; a faster board; the lull between sets; and the closing line, paddle out."),
         ("The leash", "#62b8ff", [6, 12], "Why you paddle out further, answered at the flags: why do cars have brakes? So they can go fast."),
         ("The crash-test dummy", "#ffd34d", [9, 10, 11, 13], "Who isn't this dummy? Asked again in Validate, in the live demo review, and in Verify."),
-        ("The flags", "#3fd7c8", [11, 12, 14], "Check your gear in the demo; stay between the flags; never surf alone on Monday."),
-        ("Apollo 11", "#ff5fae", [13, 14], "Alarm 1202, a human says Go, and the close: you make the call.")
+        ("The flags", "#3fd7c8", [11, 12, 15], "Check your gear in the demo; stay between the flags; never surf alone on Monday."),
+        ("Apollo 11", "#ff5fae", [13, 15], "Alarm 1202, a human says Go, and the close: you make the call.")
       ] %}
       <ul class="threads">
         {% for name, color, acts, story in threads %}
@@ -572,16 +594,16 @@
           <p class="thread__name">{{ name }}</p>
           <svg class="thread__line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
             <line class="thread__rail" x1="20" y1="20" x2="980" y2="20"/>
-            <line class="thread__run" x1="{{ 20 + (acts[0] - 1) * 73.85 }}" y1="20" x2="{{ 20 + (acts[-1] - 1) * 73.85 }}" y2="20"/>
+            <line class="thread__run" x1="{{ 20 + (acts[0] - 1) * 68.57 }}" y1="20" x2="{{ 20 + (acts[-1] - 1) * 68.57 }}" y2="20"/>
           </svg>
           <ol class="thread__acts" aria-label="Acts">
-            {% for a in range(1, 15) %}<li{% if a in acts %} class="on"{% endif %} style="--i:{{ a - 1 }}"><span class="sr-only">{% if a in acts %}Act {{ a }}{% endif %}</span></li>{% endfor %}
+            {% for a in range(1, 16) %}<li{% if a in acts %} class="on"{% endif %} style="--i:{{ a - 1 }}"><span class="sr-only">{% if a in acts %}Act {{ a }}{% endif %}</span></li>{% endfor %}
           </ol>
           <p class="thread__story">{{ story }}</p>
         </li>
         {% endfor %}
       </ul>
-      <p class="mono threads__axis" aria-hidden="true"><span>Act 1</span><span>Act 14</span></p>
+      <p class="mono threads__axis" aria-hidden="true"><span>Act 1</span><span>Act 15</span></p>
     </section>
 
     <!-- ===================== YOUR GUIDE (appendix) ===================== -->

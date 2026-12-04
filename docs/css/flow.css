@@ -546,7 +546,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .js .thread__run { stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 2s var(--ease); }
 .js .is-in .thread__run { stroke-dashoffset: 0; }
 .thread__acts { position: relative; list-style: none; margin: 0; padding: 0; }
-.thread__acts li { position: absolute; top: 50%; left: calc(2% + var(--i) * 96% / 13); width: 8px; height: 8px; border-radius: 50%; transform: translate(-50%, -50%); background: rgba(255, 255, 255, .18); }
+.thread__acts li { position: absolute; top: 50%; left: calc(2% + var(--i) * 96% / 14); width: 8px; height: 8px; border-radius: 50%; transform: translate(-50%, -50%); background: rgba(255, 255, 255, .18); }
 .thread__acts li.on { width: 14px; height: 14px; background: var(--bg); border: 3px solid var(--c); box-shadow: 0 0 12px var(--c); }
 .thread__story { grid-column: 2; margin: .2rem 0 0; color: var(--muted); font-size: .92rem; }
 .threads__axis { display: flex; justify-content: space-between; margin: 0 0 0 12.4rem; font-size: .7rem; color: var(--faint); }

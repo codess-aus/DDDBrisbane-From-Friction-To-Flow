@@ -4,14 +4,15 @@
 
 **Live:** https://codess-aus.github.io/DDDBrisbane-From-Friction-To-Flow/
 
-This is a cinematic, scroll-driven companion guide for people who saw the talk. It covers the same story (night, the paddle out, the wave, the leash, the crash-test dummy, check your gear, Go, sunrise), with a living sky, an ambient soundtrack you can switch on, interactive moments and a full-screen **Replay the talk** mode that steps through the 16 slides with recaps.
+This is a cinematic, scroll-driven companion guide for people who saw the talk. It covers the same story (night, the paddle out, the wave, the leash, the crash-test dummy, check your gear, Go, sunrise), with a living sky, an ambient soundtrack you can switch on, interactive moments and a full-screen **Replay the talk** mode that steps through the 17 slides with recaps.
 
 | Path | What it is |
 |---|---|
-| `theme/main.html` | The whole page: cold open, HUD, 14 acts, appendix and Replay dialog |
+| `theme/main.html` | The whole page: cold open, HUD, 15 acts, appendix and Replay dialog |
 | `docs/css/flow.css` | Look and motion (reveals, Flow meter, responsive and reduced-motion rules) |
 | `docs/js/flow.js` | The engine: canvas world, scroll scenes, Web Audio, calculator, Flow × Trust, Monday moves, Replay |
 | `docs/assets/` | Original slide PNGs and animated GIFs used to generate the web images |
+| `talk/` | The speaker talk track (not published to the site) |
 | `docs/img/` | Web-ready art made from the deck by `scripts/build_images.py` (committed) |
 | `mkdocs.yml` | MkDocs config with a custom theme (no Markdown pages needed) |
 | `.github/workflows/pages.yml` | Builds with `mkdocs build --strict` and deploys to GitHub Pages on every push to `main` |

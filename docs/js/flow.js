@@ -278,6 +278,10 @@
           this.tone(440, { t: 1.2, dur: 1.6, vol: 0.06, type: "triangle", wet: 0.6 });
           this.tone(659.25, { t: 1.36, dur: 1.8, vol: 0.06, type: "triangle", wet: 0.6 });
         },
+        lull: () => {
+          this.tone(174.61, { dur: 4, vol: 0.05, attack: 1.2, wet: 0.9 });
+          this.tone(261.63, { t: 0.8, dur: 3.5, vol: 0.035, attack: 1.2, type: "triangle", wet: 0.9 });
+        },
         finale: () => { this.chord(0); this.motif(0.6, 0.06); },
       };
       (cues[name] || cues.evidence)();
@@ -947,7 +951,7 @@
      SET PIECE · pick your Monday move. Remembered on this device only.
      ======================================================================= */
   const MOVE_KEY = "fff-monday-move";
-  const MOVES = { 1: "Write the rules down", 2: "Delegate one issue", 3: "Measure flow" };
+  const MOVES = { 1: "Write the rules down", 2: "Delegate one issue", 3: "Protect the lull" };
   const picks = $$(".move__pick");
   const movesOut = $("#moves-out");
   function setMove(n, fromUser) {
@@ -1066,7 +1070,8 @@
     ["Check your gear", "A repository instructions file teaches Copilot your stack, conventions, test style and no-go zones once, so it follows them every time. The demo: add the file, ask agent mode for a small, real change, watch it follow your rules, then review the diff like a pull request, and reject at least one suggestion."],
     ["Trust what brings you back", "Surfers don't paddle out because they're fearless. They paddle out because they trust the system that brings them back. Check your gear, swim between the flags, never surf alone. In an organisation, that means security, compliance, governance and quality stay on. Copilot isn't accountable; you are. Why do cars have brakes? So they can go fast."],
     ["A human still says Go", "July 1969. Apollo 11 is descending to the Moon when alarm 1202 fires. Margaret Hamilton's team had built software that shed low-priority work to protect the landing, and a 26-year-old guidance officer, Steve Bales, called Go. The software protected the focus; a human made the call. Accelerate, verify, own."],
-    ["Three moves for Monday", "Write the rules down in a Copilot instructions file. Delegate one small, well-scoped issue to the coding agent, and review the pull request like a new teammate's. And measure flow: ask your team when they last had two uninterrupted hours. Measure the waves, not the paddle."],
+    ["Flow needs a lull", "AI took the boring work, and the boring work was also where our brains rested. Surfers don't ride every wave; they sit between sets and let the water reset them. So step away, move and breathe, drink some water, and don't eat all the dopamine. Take the lull on purpose."],
+    ["Three moves for Monday", "Write the rules down in a Copilot instructions file. Delegate one small, well-scoped issue to the coding agent, and review the pull request like a new teammate's. And protect the lull: put breaks in the calendar, and ask your team when they last had two hours of focus, and when they last took a real break."],
     ["Developers with AI", "Sunrise on the river, laptop in the bag, and Coda finally getting that walk. That's what flow gives back: not more hours of output, but fewer hours of paddling. The future isn't AI replacing developers. It's developers with AI. Check your gear. Paddle out. You make the call."],
   ].map(([title, text], i) => ({ n: i + 1, title, text, act: (SCENES.find((s) => s.slides.includes(i + 1)) || SCENES[0]).title }));
 
