@@ -4,7 +4,7 @@
 
 **Live:** https://codess-aus.github.io/DDDBrisbane-From-Friction-To-Flow/
 
-This is a cinematic, scroll-driven companion guide for people who saw the talk. It covers the same story (night, the paddle out, the wave, the leash, the crash-test dummy, check your gear, Go, sunrise), with a living sky, an ambient soundtrack you can switch on, interactive moments and a full-screen **Replay the talk** mode that steps through the 18 slides with recaps.
+This is a cinematic, scroll-driven companion guide for people who saw the talk. It covers the same story (night, the paddle out, the wave, the leash, the crash-test dummy, check your gear, Go, sunrise), with a living sky, an ambient soundtrack you can switch on, interactive moments and a full-screen **Replay the talk** mode that steps through the 20 slides (including feedback and sponsors) with recaps.
 
 | Path | What it is |
 |---|---|
