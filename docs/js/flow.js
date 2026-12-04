@@ -590,11 +590,12 @@
      Scroll position blends between neighbouring acts; the HUD, meter,
      world and sound all read from the same state.
      ======================================================================= */
-  const acts = $$("main .act");
+  const acts = $$("main .act, main .appendix");
   const SCENES = acts.map((el) => {
     const d = el.dataset;
     return {
       el, id: el.id, title: d.title, slides: d.slides.split(",").map(Number), cue: d.cue,
+      same: "same" in d,
       word: d.word, phase: d.phase, note: d.note,
       meter: +d.meter, sky: +d.sky, hue: +d.hue, energy: +d.energy,
       chaos: +d.chaos, flow: +d.flow, under: +d.under, dawn: +d.dawn,
@@ -652,12 +653,14 @@
 
   function setActive(i) {
     const first = active === -1;
+    const prevCue = first ? null : SCENES[active].cue;
     active = i;
     const s = SCENES[i];
-    dots.forEach((d, k) => (k === i ? d.setAttribute("aria-current", "step") : d.removeAttribute("aria-current")));
+    const dotIdx = SCENES.slice(0, i + 1).filter((x) => !x.same).length - 1;
+    dots.forEach((d, k) => (k === dotIdx ? d.setAttribute("aria-current", "step") : d.removeAttribute("aria-current")));
     hudText(s);
     Sound.setMood(s);
-    if (!first && introDone) Sound.cue(s.cue);
+    if (!first && introDone && s.cue !== prevCue) Sound.cue(s.cue);
   }
 
   // Meter line: a smooth swell when flowing, a jagged scribble in white water
@@ -1297,27 +1300,72 @@
   // The cold open plays once per visit, and never when arriving at a deep link
   let seen = false;
   try { seen = sessionStorage.getItem("fff-intro") === "1"; } catch { /* ignore */ }
-  // Space / arrows / PageUp / PageDown move one frame at a time. Each act has a stop at its top;
-  // an act taller than the screen gets evenly spaced extra stops, so no step is tiny or skipped.
+  // Fit: on desktop, any frame taller than the screen is scaled down (CSS zoom) until it fits on one screen.
+  const FZ_MIN = 0.55;
+  const fitSections = () => $$("main > section");
+  function fit() {
+    const root = document.documentElement;
+    const secs = fitSections();
+    if (innerWidth <= 900) {
+      root.classList.remove("fit-on");
+      secs.forEach((s) => { s.classList.remove("fit"); s.style.removeProperty("--fz"); });
+      return;
+    }
+    const vh = innerHeight;
+    root.classList.add("fit-on");
+    secs.forEach((s) => {
+      s.classList.add("fit", "measuring");
+      s.style.setProperty("--fz", "1");
+      const h1 = s.getBoundingClientRect().height;
+      let fz = 1;
+      if (h1 > vh) {
+        let lo = FZ_MIN, hi = 1;
+        fz = FZ_MIN;
+        for (let n = 0; n < 8; n++) {
+          const mid = (lo + hi) / 2;
+          s.style.setProperty("--fz", mid.toFixed(4));
+          if (s.getBoundingClientRect().height <= vh - 1) { fz = mid; lo = mid; } else hi = mid;
+        }
+        fz = Math.floor(fz * 1000) / 1000;
+      }
+      s.classList.remove("measuring");
+      s.style.setProperty("--fz", String(fz));
+    });
+  }
+  let fitTimer = 0;
+  const refit = (snap) => {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(() => {
+      const y = scrollY;
+      const cur = fitSections().find((s) => s.getBoundingClientRect().bottom > innerHeight * 0.5);
+      fit();
+      if (snap && cur) window.scrollTo({ top: cur.getBoundingClientRect().top + scrollY, behavior: "auto" });
+      else window.scrollTo({ top: y, behavior: "auto" });
+      onScroll();
+    }, 120);
+  };
+  fit();
+  addEventListener("load", () => refit(true));
+  addEventListener("resize", () => refit(true));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refit(false));
+  $$("main img").forEach((im) => { if (!im.complete) im.addEventListener("load", () => refit(false), { once: true }); });
+
+  // Space / arrows / PageUp / PageDown move one frame at a time, landing exactly on each frame's top.
+  // A frame still taller than the screen (very small windows) gets evenly spaced extra stops.
   (function pager() {
     const topOf = (el) => el.getBoundingClientRect().top + window.scrollY;
-    const offset = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 72;
     const stops = () => {
-      const off = offset(), view = window.innerHeight - off;
+      const view = window.innerHeight;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const out = [0];
-      document.querySelectorAll("main > section").forEach((s) => {
-        const top = topOf(s) - off, h = s.offsetHeight;
-        const n = h > view * 1.08 ? Math.ceil(h / view) : 1;
+      fitSections().forEach((s) => {
+        const top = topOf(s), h = s.getBoundingClientRect().height;
+        const n = h > view * 1.04 ? Math.ceil(h / view) : 1;
         const step = n > 1 ? (h - view) / (n - 1) : 0;
         for (let k = 0; k < n; k++) out.push(Math.round(top + k * step));
       });
       out.push(Math.round(max));
-      const sorted = [...new Set(out.map((v) => Math.min(Math.max(v, 0), max)))].sort((x, y) => x - y);
-      // Drop stops that would make a near-pointless nudge, but always keep the very end
-      const kept = sorted.filter((v, i) => i === 0 || v - sorted[i - 1] > view * 0.3);
-      if (kept[kept.length - 1] !== sorted[sorted.length - 1]) kept.push(sorted[sorted.length - 1]);
-      return kept;
+      return [...new Set(out.map((v) => Math.min(Math.max(v, 0), max)))].sort((x, y) => x - y);
     };
     const NATIVE = new Set(["BUTTON", "INPUT", "SELECT", "TEXTAREA", "A", "SUMMARY"]);
     document.addEventListener("keydown", (e) => {

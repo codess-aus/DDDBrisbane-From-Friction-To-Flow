@@ -8,7 +8,7 @@ This is a cinematic, scroll-driven companion guide for people who saw the talk. 
 
 | Path | What it is |
 |---|---|
-| `theme/main.html` | The whole page: cold open, HUD, 15 acts, appendix and Replay dialog |
+| `theme/main.html` | The whole page: cold open, HUD, 16 acts, appendix and Replay dialog |
 | `docs/css/flow.css` | Look and motion (reveals, Flow meter, responsive and reduced-motion rules) |
 | `docs/js/flow.js` | The engine: canvas world, scroll scenes, Web Audio, calculator, Flow × Trust, Monday moves, Replay |
 | `docs/assets/` | Original slide PNGs and animated GIFs used to generate the web images |
