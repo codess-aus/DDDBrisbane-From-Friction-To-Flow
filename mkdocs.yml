@@ -8,8 +8,8 @@ repo_url: https://github.com/codess-aus/DDDBrisbane-From-Friction-To-Flow
 theme:
   name: null # no stock theme: we ship our own
   custom_dir: theme
-# The original GIFs stay in the repo but out of the published site;
-# scripts/build_images.py turns them into lighter WebP loops in docs/img.
+# The original PNGs and GIFs stay in the repo but out of the published site;
+# scripts/build_images.py turns them into lighter WebP images in docs/img.
 exclude_docs: |
   assets/
 # One page, no search box: switch off the default search plugin.
