@@ -1,4 +1,4 @@
-"""Build the web images for the companion site from the original talk assets.
+"""Build the web images for the companion site from talk assets in docs/assets.
 
 Run from the repository root:  python scripts/build_images.py
 Needs Pillow (pip install pillow). The output in docs/img is committed, so the
@@ -18,7 +18,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "img"
-GIFS = ROOT / "docs" / "assets"
+ASSETS = ROOT / "docs" / "assets"
 
 # Most slides keep their text in a dark panel on the left 47.3% of the frame,
 # so the art crop starts just past that edge (a little margin hides the seam).
@@ -38,7 +38,7 @@ def save_webp(img, path, width, quality):
 
 
 def build_slides():
-    for png in sorted(ROOT.glob("*.png"), key=lambda p: int(p.name.split("-")[0])):
+    for png in sorted(ASSETS.glob("*.png"), key=lambda p: int(p.name.split("-")[0])):
         n = int(png.name.split("-")[0])
         img = Image.open(png).convert("RGB")
         save_webp(img, OUT / f"slide-{n:02}.webp", 1600, 80)
@@ -62,7 +62,7 @@ def build_slides():
 
 
 def build_loops():
-    for gif in sorted(GIFS.glob("*.gif")):
+    for gif in sorted(ASSETS.glob("*.gif")):
         n = int(gif.name.split(" ")[1])
         src = Image.open(gif)
         frames, durations = [], []
