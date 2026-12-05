@@ -554,7 +554,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .js .thread__run { stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 2s var(--ease); }
 .js .is-in .thread__run { stroke-dashoffset: 0; }
 .thread__acts { position: relative; list-style: none; margin: 0; padding: 0; }
-.thread__acts li { position: absolute; top: 50%; left: calc(2% + var(--i) * 96% / 16); width: 8px; height: 8px; border-radius: 50%; transform: translate(-50%, -50%); background: rgba(255, 255, 255, .18); }
+.thread__acts li { position: absolute; top: 50%; left: calc(2% + var(--i) * 96% / 17); width: 8px; height: 8px; border-radius: 50%; transform: translate(-50%, -50%); background: rgba(255, 255, 255, .18); }
 .thread__acts li.on { width: 14px; height: 14px; background: var(--bg); border: 3px solid var(--c); box-shadow: 0 0 12px var(--c); }
 .thread__story { grid-column: 2; margin: .2rem 0 0; color: var(--muted); font-size: .92rem; }
 .threads__axis { display: flex; justify-content: space-between; margin: 0 0 0 12.4rem; font-size: .7rem; color: var(--faint); }
@@ -704,6 +704,34 @@ html.fit-on #finale .finale__text { padding-top: 5rem; padding-bottom: 3rem; }
   .alarm__go { display: block; }
   .grain { display: none; }
 }
+
+/* ---------- Delegate the issue: one loop, lit step by step ---------- */
+.loopmap { margin: 0; width: 100%; max-width: 46rem; justify-self: center; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.4rem; align-items: start; }
+.lm__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.lm__step { --c: var(--cyan); position: relative; display: flex; align-items: center; gap: .8rem; padding: .7rem .9rem; border-radius: 14px; background: #1a1840; border: 1.5px solid var(--c); color: var(--muted); font-size: .9rem; line-height: 1.3; }
+.lm__step:not(:last-child)::after { content: ""; position: absolute; left: 1.9rem; top: 100%; width: 0; height: 0; margin-top: .25rem; border: 6px solid transparent; border-top-color: var(--c); border-bottom: 0; }
+.lm__n { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #0a0820; font: 800 1rem var(--display); }
+.lm__t b { display: block; color: #fff; font: 700 1rem var(--display); }
+.lm__code { display: grid; gap: 1rem; }
+.lm__panel { --c: var(--pink); border-radius: 16px; background: rgba(8, 6, 36, .92); border: 1.5px solid rgba(190, 185, 255, .2); padding: .6rem .9rem .8rem; }
+.lm__panel h3 { margin: 0 0 .3rem; font: 700 1.05rem var(--display); color: var(--c); }
+.lm__panel pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: .74rem/1.55 var(--mono); color: #e9e6ff; }
+.lm__panel .c { color: #8f8ac0; }
+.lm__panel .k { color: #7be8ff; }
+.lm__panel .v { color: #7ee89a; }
+@keyframes lm-0 { 0%, 3% { opacity: .66; box-shadow: none; } 7%, 18% { opacity: 1; box-shadow: 0 0 30px -8px var(--c); } 23%, 94% { opacity: .85; box-shadow: none; } 100% { opacity: .66; } }
+@keyframes lm-1 { 0%, 19% { opacity: .66; box-shadow: none; } 23%, 34% { opacity: 1; box-shadow: 0 0 30px -8px var(--c); } 39%, 94% { opacity: .85; box-shadow: none; } 100% { opacity: .66; } }
+@keyframes lm-2 { 0%, 35% { opacity: .66; box-shadow: none; } 39%, 50% { opacity: 1; box-shadow: 0 0 30px -8px var(--c); border-color: var(--c); } 55%, 94% { opacity: .85; box-shadow: none; } 100% { opacity: .66; } }
+@keyframes lm-3 { 0%, 51% { opacity: .66; box-shadow: none; } 55%, 66% { opacity: 1; box-shadow: 0 0 30px -8px var(--c); border-color: var(--c); } 71%, 94% { opacity: .85; box-shadow: none; } 100% { opacity: .66; } }
+@keyframes lm-4 { 0%, 67% { opacity: .66; box-shadow: none; } 71%, 82% { opacity: 1; box-shadow: 0 0 30px -8px var(--c); } 87%, 94% { opacity: .85; box-shadow: none; } 100% { opacity: .66; } }
+.js .is-in .lm__step, .js .is-in .lm__panel { animation: 20s ease-in-out infinite; }
+.js .is-in .lm__step:nth-child(1) { animation-name: lm-0; }
+.js .is-in .lm__step:nth-child(2) { animation-name: lm-1; }
+.js .is-in .lm__step:nth-child(3), .js .is-in .lm__panel--rules { animation-name: lm-2; }
+.js .is-in .lm__step:nth-child(4), .js .is-in .lm__panel--check { animation-name: lm-3; }
+.js .is-in .lm__step:nth-child(5) { animation-name: lm-4; }
+@media (prefers-reduced-motion: reduce) { .js .is-in .lm__step, .js .is-in .lm__panel { animation: none; } }
+@media (max-width: 700px) { .loopmap { grid-template-columns: 1fr; } }
 
 /* ---------- Light mode: a pale dawn palette. Dark scenes keep night colours. ---------- */
 #theme-toggle .sun { display: none; }

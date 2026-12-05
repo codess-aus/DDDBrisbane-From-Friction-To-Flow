@@ -89,13 +89,14 @@
         <li><a href="#momentum" data-label="Stuck to shipped"><span class="sr-only">Act 11: Stuck to shipped</span></a></li>
         <li><a href="#gear" data-label="Write the rules down"><span class="sr-only">Act 12: Write the rules down</span></a></li>
         <li><a href="#guardrails" data-label="Guardrails"><span class="sr-only">Act 13: Guardrails</span></a></li>
-        <li><a href="#go" data-label="Humans make the call"><span class="sr-only">Act 14: Humans make the call</span></a></li>
-        <li><a href="#lull" data-label="Rest on purpose"><span class="sr-only">Act 15: Rest on purpose</span></a></li>
-        <li><a href="#sunrise" data-label="Monday"><span class="sr-only">Act 16: Monday</span></a></li>
-        <li><a href="#finale" data-label="Sunrise"><span class="sr-only">Act 17: Sunrise</span></a></li>
-        <li><a href="#threads" data-label="Threads"><span class="sr-only">Act 18: Threads</span></a></li>
-        <li><a href="#guide" data-label="Who's talking"><span class="sr-only">Act 19: Who's talking</span></a></li>
-        <li><a href="#sources" data-label="Go deeper"><span class="sr-only">Act 20: Go deeper</span></a></li>
+        <li><a href="#delegate" data-label="Delegate the issue"><span class="sr-only">Act 14: Delegate the issue</span></a></li>
+        <li><a href="#go" data-label="Humans make the call"><span class="sr-only">Act 15: Humans make the call</span></a></li>
+        <li><a href="#lull" data-label="Rest on purpose"><span class="sr-only">Act 16: Rest on purpose</span></a></li>
+        <li><a href="#sunrise" data-label="Monday"><span class="sr-only">Act 17: Monday</span></a></li>
+        <li><a href="#finale" data-label="Sunrise"><span class="sr-only">Act 18: Sunrise</span></a></li>
+        <li><a href="#threads" data-label="Threads"><span class="sr-only">Act 19: Threads</span></a></li>
+        <li><a href="#guide" data-label="Who's talking"><span class="sr-only">Act 20: Who's talking</span></a></li>
+        <li><a href="#sources" data-label="Go deeper"><span class="sr-only">Act 21: Go deeper</span></a></li>
       </ol>
     </nav>
     <div class="hud__actions">
@@ -139,8 +140,10 @@
           <path class="motif__base" d="M0 40 C100 40 150 30 300 30 S500 40 600 40"/>
           <path class="motif__run" pathLength="1000" d="M0 40 C100 40 150 30 300 30 S500 40 600 40"/>
         </svg>
-        <p>Hi, DDD Brisbane! Brisbane after dark. The Story Bridge is lit, the river is glowing, a laptop hums, and Coda is asleep on the windowsill, waiting for <q>just one more thing</q>. We've all had that night: not because the problem was hard, but because the day was so full of interruptions that the real work only started once everyone else had gone home.</p>
-        <p>Today is about how to catch more waves without wiping out. That means flow, it means trust, and it means looking after the human doing the work. I'm Michelle. Every idea, story and source from this session is here, so you can carry it back to your team.</p>
+        <p>Put your hand up if you've ever looked at the clock at 9pm and thought, <q>I haven't actually done any real work today.</q> Keep it up if you were still at your desk anyway.</p>
+        <p>Yeah. Me too. This is my window in Brisbane, at night. Story Bridge, river, laptop. And that ball of fluff on the sill is Coda, waiting for me to finish <q>just one more thing</q>.</p>
+        <p>Here's the thing. That night wasn't hard because the work was hard. It was hard because the whole day was interruptions, and the real work only started once everyone else had gone home. Hold onto that windowsill. We're coming back to it.</p>
+        <p>I'm Michelle, and for the next 35 minutes I want to show you how to catch more waves without wiping out.</p>
         <ul class="chips" aria-label="At a glance">
           <li><b>23 min</b> to refocus after an interruption</li>
           <li><b>73%</b> said Copilot helped them stay in flow</li>
@@ -492,12 +495,57 @@
       </div>
     </section>
 
+    <!-- ===================== ACT 13b · DELEGATE ===================== -->
+    <section class="act act--split" id="delegate" aria-labelledby="delegate-h"
+      data-title="Delegate the issue" data-slides="15" data-meter="85" data-word="delegating" data-phase="First light" data-note="Coda stirs" data-sky="0.8"
+      data-hue="200" data-energy="0.9" data-chaos="0" data-flow="0.85" data-under="0" data-dawn="0.1" data-cue="guard">
+      <div class="act__text">
+        <p class="kicker mono">14 · In practice</p>
+        <h2 id="delegate-h">Delegate the issue. Own the <em>merge</em>.</h2>
+        <p>So what does that look like on an ordinary Monday? Here's one loop, start to finish.</p>
+        <p>I open an issue. Clear intent, and a clear idea of what done looks like. That's my job. That's the thinking. I assign it to Copilot, and the coding agent works in the background while I get on with something else.</p>
+        <p>It reads the rules I wrote down. If I'd tell a new starter, I write it here. Then it opens a draft pull request, and my checks run on it. Nothing special for AI: an agent's pull request goes through exactly the same gates as mine.</p>
+        <p>And then I review it, and I decide whether it merges. <strong>That's the leash, in code.</strong></p>
+        <p class="lead">Copilot does the work. Your rules and checks keep it safe.</p>
+      </div>
+      <figure class="loopmap" aria-label="One loop: open an issue, assign it to Copilot, it reads your rules, it opens a draft pull request and your checks run, then you review and merge.">
+        <ol class="lm__steps">
+          <li class="lm__step" style="--c:#4ff0ff"><span class="lm__n">1</span><span class="lm__t"><b>Open an issue</b>Clear intent, clear done</span></li>
+          <li class="lm__step" style="--c:#a78bfa"><span class="lm__n">2</span><span class="lm__t"><b>Assign it to Copilot</b>The agent picks it up</span></li>
+          <li class="lm__step" style="--c:#ff6fdc"><span class="lm__n">3</span><span class="lm__t"><b>It reads your rules</b>copilot-instructions.md</span></li>
+          <li class="lm__step" style="--c:#ffc857"><span class="lm__n">4</span><span class="lm__t"><b>It opens a draft PR</b>Your checks run on it</span></li>
+          <li class="lm__step" style="--c:#5ee27a"><span class="lm__n">5</span><span class="lm__t"><b>You review and merge</b>A human approves the PR</span></li>
+        </ol>
+        <div class="lm__code">
+          <div class="lm__panel lm__panel--rules" style="--c:#ff6fdc">
+            <h3>Write the rules down</h3>
+<pre><code><span class="c">.github/copilot-instructions.md</span>
+- Use TypeScript strict mode. No `any`.
+- Every new endpoint gets a test.
+- Never log tokens or personal data.
+- Handle errors with src/errors.ts.</code></pre>
+          </div>
+          <div class="lm__panel lm__panel--check" style="--c:#ffc857">
+            <h3>Check every pull request</h3>
+<pre><code><span class="c">.github/workflows/pr-checks.yml</span>
+<span class="k">on:</span> <span class="v">pull_request</span>
+<span class="k">jobs:</span>
+  <span class="k">checks:</span>
+    <span class="k">runs-on:</span> <span class="v">ubuntu-latest</span>
+    <span class="k">steps:</span>
+      - <span class="k">uses:</span> <span class="v">actions/checkout@v4</span>
+      - <span class="k">run:</span> <span class="v">npm ci &amp;&amp; npm test</span></code></pre>
+          </div>
+        </div>
+      </figure>
+    </section>
+
     <!-- ===================== ACT 13 · GO ===================== -->
     <section class="act act--split" id="go" aria-labelledby="go-h"
-      data-title="Humans make the call" data-slides="15" data-meter="88" data-word="go" data-phase="Dawn" data-note="Coda is up" data-sky="0.86"
+      data-title="Humans make the call" data-slides="16" data-meter="88" data-word="go" data-phase="Dawn" data-note="Coda is up" data-sky="0.86"
       data-hue="262" data-energy="1.2" data-chaos="0.2" data-flow="0.85" data-under="0" data-dawn="0.3" data-cue="go">
       <div class="act__text">
-        <p class="kicker mono">14 · July 1969 · Alarm 1202</p>
+        <p class="kicker mono">15 · July 1969 · Alarm 1202</p>
         <h2 id="go-h">Humans make the <em class="go">call</em>.</h2>
         <p>Apollo 11 is on its final descent to the Moon when the guidance computer starts throwing alarms. 1202. 1201. The computer is overloaded.</p>
         <p>But Margaret Hamilton's team had built the flight software to shed the low-priority work and keep the critical landing tasks running. And in Mission Control, a 26-year-old guidance officer, Steve Bales, had seconds to decide whether to abort. Backed by Jack Garman, who knew what those alarms meant, he called: Go. Nobody lands on the Moon alone. It took a whole team.</p>
@@ -512,7 +560,7 @@
         <p class="src">Read more: NASA Apollo Lunar Surface Journal, <a href="https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-pa.html">Apollo 11 program alarms</a>.</p>
       </div>
       <figure class="art art--go" data-tilt>
-        {{ loop(15, "Animated illustration: Mission Control in 1969. A mixed team of women and men in headsets watch a big screen showing the lunar module descending to the Moon, and one raises her hand.", 896, 720) }}
+        {{ loop(16, "Animated illustration: Mission Control in 1969. A mixed team of women and men in headsets watch a big screen showing the lunar module descending to the Moon, and one raises her hand.", 896, 720) }}
         <span class="plume" style="--x:31%;--y:30%" aria-hidden="true"></span>
         <span class="alarm mono" aria-hidden="true"><span class="alarm__code">1202</span><span class="alarm__go">GO</span></span>
       </figure>
@@ -520,10 +568,10 @@
 
     <!-- ===================== ACT 14 · THE LULL ===================== -->
     <section class="act act--split" id="lull" aria-labelledby="lull-h"
-      data-title="Rest on purpose" data-slides="16" data-meter="60" data-word="resting" data-phase="Dawn" data-note="Coda is up" data-sky="0.92"
+      data-title="Rest on purpose" data-slides="17" data-meter="60" data-word="resting" data-phase="Dawn" data-note="Coda is up" data-sky="0.92"
       data-hue="200" data-energy="0.7" data-chaos="0" data-flow="0.8" data-under="0" data-dawn="0.6" data-cue="lull">
       <div class="act__text">
-        <p class="kicker mono">15 · Between sets</p>
+        <p class="kicker mono">16 · Between sets</p>
         <h2 id="lull-h">Rest on <em class="gold">purpose</em>.</h2>
         <p>If a human still says Go, then all day, every day, I'm the one saying Go.</p>
         <p>AI took the boring work. The boring work was also where our brains rested: uploading a pile of images that took two hours, waiting for the build, renaming forty files. Removing friction is great, but it puts more of the responsibility on us to look after our own heads.</p>
@@ -536,23 +584,23 @@
         <p class="lead"><strong>Copilot gave you back the time. Give some of it back to yourself.</strong></p>
       </div>
       <figure class="art" data-tilt>
-        {{ art(16, "Illustration: a red-haired surfer sits on her board in calm water between sets, looking out at the horizon at sunrise.", 655, 711) }}
+        {{ art(17, "Illustration: a red-haired surfer sits on her board in calm water between sets, looking out at the horizon at sunrise.", 655, 711) }}
       </figure>
     </section>
 
     <!-- ===================== ACT 15 · SUNRISE (Monday moves + finale) ===================== -->
     <section class="act act--finale act--monday" id="sunrise" aria-labelledby="sunrise-h"
-      data-title="Monday" data-slides="17" data-meter="96" data-word="flow" data-phase="Sunrise" data-note="Walk time" data-sky="1"
+      data-title="Monday" data-slides="18" data-meter="96" data-word="flow" data-phase="Sunrise" data-note="Walk time" data-sky="1"
       data-hue="32" data-energy="1" data-chaos="0" data-flow="1" data-under="0" data-dawn="1" data-cue="finale">
       <div class="monday">
         <figure class="banner banner--boards">
-          {{ art(17, "Illustration: three surfboards, blue, pink and orange, stand upright in the sand against a blazing sunrise.", 1246, 389, sizes="100vw") }}
+          {{ art(18, "Illustration: three surfboards, blue, pink and orange, stand upright in the sand against a blazing sunrise.", 1246, 389, sizes="100vw") }}
           <span class="board-glow" style="--x:63.2%" data-board="1" aria-hidden="true"></span>
           <span class="board-glow" style="--x:73.6%" data-board="2" aria-hidden="true"></span>
           <span class="board-glow" style="--x:83.8%" data-board="3" aria-hidden="true"></span>
         </figure>
         <div class="act__text monday__text">
-          <p class="kicker mono">16 · Before next week</p>
+          <p class="kicker mono">17 · Before next week</p>
           <h2 id="sunrise-h">Three moves for <em class="gold">Monday</em>.</h2>
           <p>Every one of them keeps you in control. Take ten seconds and pick the one you'll do first.</p>
           <ol class="moves">
@@ -584,10 +632,10 @@
 
     <!-- ===================== ACT 16 · FROM FRICTION TO FLOW (finale) ===================== -->
     <section class="act act--finale" id="finale" aria-labelledby="finale-h"
-      data-title="Sunrise" data-slides="18" data-meter="96" data-word="flow" data-phase="Sunrise" data-note="Walk time" data-sky="1"
+      data-title="Sunrise" data-slides="19" data-meter="96" data-word="flow" data-phase="Sunrise" data-note="Walk time" data-sky="1"
       data-hue="32" data-energy="1" data-chaos="0" data-flow="1" data-under="0" data-dawn="1" data-cue="finale">
       <div class="finale">
-        <div class="finale__bg">{{ loop(18, "Animated illustration: sunrise over the Brisbane River and the Story Bridge. Michelle, a laptop bag over her shoulder, walks Coda along the riverside path.", 1280, 720) }}</div>
+        <div class="finale__bg">{{ loop(19, "Animated illustration: sunrise over the Brisbane River and the Story Bridge. Michelle, a laptop bag over her shoulder, walks Coda along the riverside path.", 1280, 720) }}</div>
         <div class="finale__text">
           <svg class="motif motif--finale" viewBox="0 0 600 80" aria-hidden="true">
             <defs>
@@ -596,7 +644,7 @@
             <path class="motif__base" d="M0 44 C150 44 200 34 300 34 S450 44 600 44"/>
             <path class="motif__run" pathLength="1000" d="M0 44 C150 44 200 34 300 34 S450 44 600 44"/>
           </svg>
-          <p class="kicker mono" id="finale-h">17 · From friction to flow</p>
+          <p class="kicker mono" id="finale-h">18 · From friction to flow</p>
           <p class="finale__title">The future isn't AI replacing developers.<br><em>It's developers with AI.</em></p>
           <p>Remember the window, late at night, with Coda asleep on the sill? This is the next morning. Sunrise on the river. Laptop in the bag. And Coda finally getting that walk. That walk isn't the reward for finishing. It's part of the job now.</p>
           <p>That's what flow gives back. Not more hours of output. Fewer hours of paddling, and teams that are more ambitious, not smaller. Copilot is an accelerant: it makes you faster. It's also an amplifier. Thoughtful in, better outcomes out. Careless in, faster mistakes out.</p>
@@ -615,18 +663,18 @@
     <section class="appendix" id="threads" aria-labelledby="threads-h"
       data-title="Threads" data-slides="" data-meter="96" data-word="flow" data-phase="Sunrise" data-note="Walk time" data-sky="1"
       data-hue="32" data-energy="1" data-chaos="0" data-flow="1" data-under="0" data-dawn="1" data-cue="finale">
-      <p class="kicker mono">18 · Threads</p>
+      <p class="kicker mono">19 · Threads</p>
       <h2 id="threads-h">Eight threads run through the <em>story</em>.</h2>
-      <p class="appendix__lead">Each one is planted early and pays off later. Here's where each one shows up across the seventeen acts.</p>
+      <p class="appendix__lead">Each one is planted early and pays off later. Here's where each one shows up across the eighteen acts.</p>
       {% set threads = [
-        ("Coda", "#ffb35c", [1, 2, 17], "Asleep on the windowsill at night; introduced as chief morale officer; finally out for a walk at sunrise, because the walk is part of the job now."),
-        ("Surfing", "#4ff0ff", [2, 3, 4, 5, 6, 9, 11, 17], "Most of a session is the paddle out; friction is white water; flow is the wave; the leash; the channel through the break; and the close: paddle less, ride more."),
+        ("Coda", "#ffb35c", [1, 2, 18], "Asleep on the windowsill at night; introduced as chief morale officer; finally out for a walk at sunrise, because the walk is part of the job now."),
+        ("Surfing", "#4ff0ff", [2, 3, 4, 5, 6, 9, 11, 18], "Most of a session is the paddle out; friction is white water; flow is the wave; the leash; the channel through the break; and the close: paddle less, ride more."),
         ("AI's first wave", "#b88cff", [2, 7, 8], "Code what you were going to code anyway, just faster. Then task compression, and then growing the ambition instead of shrinking the team."),
-        ("The leash", "#62b8ff", [6, 13], "Why you paddle out further, answered at the flags: why do cars have brakes? So they can go fast."),
-        ("The crash-test dummy", "#ffd34d", [10, 11, 12, 14], "Who did your tests miss? Asked again in Validate, in the demo review, and in Verify."),
-        ("Surf safety", "#3fd7c8", [12, 13, 16], "Check your gear in the demo; stay between the flags; write the rules down and never paddle out alone."),
-        ("Apollo 11", "#ff5fae", [14, 15, 16], "Alarm 1202, a human says Go, then all day I'm the one saying Go, and on Monday you still say Go."),
-        ("The lull between sets", "#ffb35c", [2, 7, 15, 16, 17], "Coda is why I take breaks; compression gives the time back; rest on purpose; protect the lull; rest between sets, then go for a walk.")
+        ("The leash", "#62b8ff", [6, 13, 14], "Why you paddle out further, answered at the flags: why do cars have brakes? So they can go fast."),
+        ("The crash-test dummy", "#ffd34d", [10, 11, 12, 15], "Who did your tests miss? Asked again in Validate, in the demo review, and in Verify."),
+        ("Surf safety", "#3fd7c8", [12, 13, 14, 17], "Check your gear in the demo; stay between the flags; write the rules down and never paddle out alone."),
+        ("Apollo 11", "#ff5fae", [15, 16, 17], "Alarm 1202, a human says Go, then all day I'm the one saying Go, and on Monday you still say Go."),
+        ("The lull between sets", "#ffb35c", [2, 7, 16, 17, 18], "Coda is why I take breaks; compression gives the time back; rest on purpose; protect the lull; rest between sets, then go for a walk.")
       ] %}
       <ul class="threads">
         {% for name, color, acts, story in threads %}
@@ -634,16 +682,16 @@
           <p class="thread__name">{{ name }}</p>
           <svg class="thread__line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
             <line class="thread__rail" x1="20" y1="20" x2="980" y2="20"/>
-            <line class="thread__run"             x1="{{ 20 + (acts[0] - 1) * 60 }}" y1="20" x2="{{ 20 + (acts[-1] - 1) * 60 }}" y2="20"/>
+            <line class="thread__run"             x1="{{ 20 + (acts[0] - 1) * 960 / 17 }}" y1="20" x2="{{ 20 + (acts[-1] - 1) * 960 / 17 }}" y2="20"/>
           </svg>
           <ol class="thread__acts" aria-label="Acts">
-                        {% for a in range(1, 18) %}<li{% if a in acts %} class="on"{% endif %} style="--i:{{ a - 1 }}"><span class="sr-only">{% if a in acts %}Act {{ a }}{% endif %}</span></li>{% endfor %}
+                        {% for a in range(1, 19) %}<li{% if a in acts %} class="on"{% endif %} style="--i:{{ a - 1 }}"><span class="sr-only">{% if a in acts %}Act {{ a }}{% endif %}</span></li>{% endfor %}
           </ol>
           <p class="thread__story">{{ story }}</p>
         </li>
         {% endfor %}
       </ul>
-      <p class="mono threads__axis" aria-hidden="true"><span>Act 1</span><span>Act 17</span></p>
+      <p class="mono threads__axis" aria-hidden="true"><span>Act 1</span><span>Act 18</span></p>
     </section>
 
     <!-- ===================== YOUR GUIDE (appendix) ===================== -->
@@ -654,7 +702,7 @@
         {{ art(3, "Illustration: Michelle, laughing, sits on the beach at night with a laptop, a surfboard behind her and Coda the dog at her side.", 1051, 1126, sizes="(max-width: 900px) 80vw, 34vw") }}
       </figure>
       <div class="guide__text">
-        <p class="kicker mono">19 · Who's talking</p>
+        <p class="kicker mono">20 · Who's talking</p>
         <h2 id="guide-h">Michelle <em>Sandford</em></h2>
         <p class="lead">Azure Developer Engagement Lead, Microsoft ANZ.</p>
         <p class="gold-line">Surfer. Builder. Coda's human.</p>
@@ -670,7 +718,7 @@
     <section class="appendix" id="sources" aria-labelledby="sources-h"
       data-title="Go deeper" data-slides="" data-meter="96" data-word="flow" data-phase="Sunrise" data-note="Walk time" data-sky="1"
       data-hue="32" data-energy="1" data-chaos="0" data-flow="1" data-under="0" data-dawn="1" data-cue="finale">
-      <p class="kicker mono">20 · Go deeper</p>
+      <p class="kicker mono">21 · Go deeper</p>
       <h2 id="sources-h">Sources and further <em>reading</em>.</h2>
       <ul class="sources">
         <li><a href="https://www.fastcompany.com/944128/worker-interrupted-cost-task-switching">Worker, Interrupted: The Cost of Task Switching</a> · Fast Company interview with Gloria Mark, 2008. Where the 23-minute average comes from.</li>
