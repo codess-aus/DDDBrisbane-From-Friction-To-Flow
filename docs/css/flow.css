@@ -712,22 +712,32 @@ html.fit-on #finale .finale__text { padding-top: 5rem; padding-bottom: 3rem; }
 #theme-toggle .moon { fill: currentColor; }
 
 html[data-theme="light"] {
-  --bg: #eaf6fb; --bg-2: #dcecf7;
-  --ink: #0e1b3d; --muted: #34416b; --faint: #55618c;
-  --cyan: #006f8f; --pink: #b1218c; --hot: #c4194f; --gold: #a85d00; --violet: #4b49c9;
+  --bg: #f7fcff; --bg-2: #eaf6fd;
+  --ink: #050c24; --muted: #1c2858; --faint: #3a4678;
+  --cyan: #00607f; --pink: #a3157f; --hot: #b80f45; --gold: #955000; --violet: #3d3bc0;
   --line: rgba(20, 30, 80, .2);
   color-scheme: light;
 }
 html[data-theme="light"] body { background: radial-gradient(120% 80% at 70% 0%, #ffffff 0%, var(--bg) 60%) fixed, var(--bg); }
-html[data-theme="light"] #world { opacity: .3; }
+html[data-theme="light"] .pull { color: var(--pink); }
+html[data-theme="light"] .act__coda { color: var(--ink); }
+html[data-theme="light"] #world { display: none; }
+/* Headings and emphasis are hard-coded white for the night palette; make them crisp ink on the pale page. */
+html[data-theme="light"] a:hover, html[data-theme="light"] .lead, html[data-theme="light"] .lead strong, html[data-theme="light"] p strong,
+html[data-theme="light"] .act__coda strong, html[data-theme="light"] .quad b, html[data-theme="light"] .stones b,
+html[data-theme="light"] .two-col p:first-child, html[data-theme="light"] .uses dd b, html[data-theme="light"] .t-sum,
+html[data-theme="light"] .steps b, html[data-theme="light"] .move h3, html[data-theme="light"] .switch[aria-pressed="true"],
+html[data-theme="light"] .finale__text .finale__title, html[data-theme="light"] .finale__text .finale__call { color: var(--ink); text-shadow: none; }
+html[data-theme="light"] .fx-friction { color: var(--hot); text-shadow: none; }
+html[data-theme="light"] .btn--ghost:hover { color: var(--ink); }
 html[data-theme="light"] .grain { display: none; }
-html[data-theme="light"] .hud { background: linear-gradient(rgba(234, 246, 251, .94) 55%, rgba(234, 246, 251, 0)); }
+html[data-theme="light"] .hud { background: linear-gradient(rgba(247, 252, 255, .96) 55%, rgba(247, 252, 255, 0)); }
 html[data-theme="light"] .hud__nav a { background: rgba(14, 27, 61, .3); }
 html[data-theme="light"] .hud__nav a:hover, html[data-theme="light"] .hud__nav a:focus-visible { background: var(--ink); }
 html[data-theme="light"] .hud__nav a::after, html[data-theme="light"] .hud__nav a::before { color: var(--ink); }
 html[data-theme="light"] .meter, html[data-theme="light"] .chips li, html[data-theme="light"] .duo,
 html[data-theme="light"] .calc, html[data-theme="light"] .tests, html[data-theme="light"] .icon-btn,
-html[data-theme="light"] .btn--ghost, html[data-theme="light"] .switch { background: rgba(255, 255, 255, .78); color: var(--ink); border-color: var(--line); }
+html[data-theme="light"] .btn--ghost, html[data-theme="light"] .switch { background: #fff; color: var(--ink); border-color: var(--line); }
 html[data-theme="light"] .btn--small { background: rgba(0, 111, 143, .1); border-color: rgba(0, 111, 143, .5); }
 html[data-theme="light"] #calc-canvas { background: rgba(14, 27, 61, .08); }
 html[data-theme="light"] .bar__track { background: rgba(14, 27, 61, .12); }
