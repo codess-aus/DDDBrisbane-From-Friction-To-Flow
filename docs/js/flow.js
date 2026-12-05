@@ -218,9 +218,10 @@
       const notes = full ? [440, 554.37, 659.25, 880, 739.99, 659.25] : [440, 554.37, 659.25];
       notes.forEach((f, i) => this.tone(f, { t: t + i * 0.17, dur: 1.4, vol, type: "triangle", wet: 0.5 }));
     },
+    // A soft bell-like chime: gentle attack, long airy decay
     ping(t = 0, vol = 0.07) {
-      this.tone(1567.98, { t, dur: 0.22, vol, wet: 0.2 });
-      this.tone(2093, { t: t + 0.07, dur: 0.28, vol: vol * 0.8, wet: 0.2 });
+      this.tone(659.25, { t, dur: 1.6, vol: vol * 0.7, attack: 0.04, wet: 0.7 });
+      this.tone(987.77, { t: t + 0.09, dur: 1.9, vol: vol * 0.45, attack: 0.05, wet: 0.75 });
     },
     crash(t = 0, vol = 0.22) {
       this.noise({ t, dur: 1.8, vol, from: 4200, to: 250, attack: 0.03, wet: 0.45 });
@@ -258,7 +259,7 @@
       const cues = {
         open: () => this.motif(0, 0.06, false),
         paddle: () => { this.crash(0, 0.12); this.swell(0.6, 0.08); },
-        friction: () => { [0, 0.28, 0.5, 0.86].forEach((d) => this.ping(d, 0.06)); this.crash(1.05, 0.18); },
+        friction: () => { [0, 0.5, 1.0].forEach((d) => this.ping(d, 0.06)); this.swell(0.9, 0.08); },
         evidence: () => { this.drop(); this.motif(0.4, 0.04, false); },
         wave: () => { this.swell(0, 0.18); this.motif(0.9, 0.07); },
         leash: () => { this.drop(0, 0.07); this.tone(659.25, { t: 0.25, dur: 2, vol: 0.05, wet: 0.7 }); },
