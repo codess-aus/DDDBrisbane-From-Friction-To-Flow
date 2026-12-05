@@ -27,7 +27,7 @@ PANEL_EDGE = 0.478
 BOTTOM_BAND = {8: 0.536, 17: 0.544}
 # Some GIFs have an empty dark area on the left; trim it so the loop is all art.
 GIF_TRIM = {1: 0.30, 2: 0.30, 6: 0.22, 10: 0.30, 11: 0.30, 12: 0.30,
-            15: 0.30, 18: 0.0}
+            15: 0.30, 18: 0.0, 4: 0.30}
 
 
 def save_webp(img, path, width, quality):
