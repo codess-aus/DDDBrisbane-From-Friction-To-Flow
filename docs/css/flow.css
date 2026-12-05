@@ -383,6 +383,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .full__bg::before { top: 0; background: linear-gradient(var(--bg), transparent); }
 .full__bg::after { bottom: 0; background: linear-gradient(transparent, var(--bg)); }
 .full__text { max-width: 38rem; text-shadow: 0 2px 24px rgba(3, 2, 20, .9); }
+html[data-theme="light"] .full__text { text-shadow: none; }
 .quad { list-style: none; padding: 0; margin: 1.6rem 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.6rem; }
 .quad li { padding-top: .8rem; border-top: 2px solid rgba(79, 240, 255, .5); color: var(--muted); font-size: .98rem; }
 .quad b { display: block; font: 700 1.2rem var(--display); color: #fff; margin-bottom: .2rem; }
@@ -773,12 +774,23 @@ html[data-theme="light"] .bignum b { background: linear-gradient(180deg, var(--i
 html[data-theme="light"] .brakes__a { background: linear-gradient(95deg, var(--ink), var(--cyan)); -webkit-background-clip: text; background-clip: text; }
 html[data-theme="light"] .callout { background: linear-gradient(90deg, rgba(0, 111, 143, .12), transparent); }
 html[data-theme="light"] .btn--primary, html[data-theme="light"] .btn--primary:hover { color: #07051c; }
-/* Full-bleed night scenes stay dark so their artwork and text still read. */
-html[data-theme="light"] .act--full, html[data-theme="light"] .act--finale, html[data-theme="light"] .intro, html[data-theme="light"] .foot {
+/* Only the opening scene stays a night scene; every other act and the footer are light. */
+html[data-theme="light"] .intro {
   --bg: #06051f; --ink: #ffffff; --muted: #ffffff; --faint: #9a95c8;
   --cyan: #4ff0ff; --pink: #ff6fdc; --hot: #ff3d7f; --gold: #ffb35c; --line: rgba(190, 185, 255, .16);
   background: #06051f; color: var(--ink);
 }
+html[data-theme="light"] .finale__bg::after { background: radial-gradient(62% 58% at 50% 50%, rgba(247, 252, 255, .94), rgba(247, 252, 255, .6) 70%, transparent); }
+html[data-theme="light"] .finale__text, html[data-theme="light"] .finale .kicker { text-shadow: none; }
+html[data-theme="light"] .finale__text p:not([class]) { color: var(--ink); }
+html[data-theme="light"] .finale__call strong { color: var(--hot); text-shadow: none; }
+html[data-theme="light"] .foot { background: var(--bg-2); color: var(--ink); }
+html[data-theme="light"] .move:nth-child(1) { --c: #005a9e !important; }
+html[data-theme="light"] .move:nth-child(2) { --c: #a3157f !important; }
+html[data-theme="light"] .move:nth-child(3) { --c: #8a4600 !important; }
+html[data-theme="light"] .moves__out { color: #8a4600; }
+html[data-theme="light"] .move__pick[aria-pressed="true"] { color: #fff; }
+html[data-theme="light"] .full__bg { inset: 0 0 0 38%; }
 html[data-theme="light"] .code { background: #0a0824; color: #ffffff; }
 html[data-theme="light"] .code code, html[data-theme="light"] .code pre { color: #ffffff; }
 html[data-theme="light"] .js .ghost .g { color: #d9d4ff; opacity: .7; }
