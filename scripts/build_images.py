@@ -72,10 +72,14 @@ def build_loops():
         frames, durations = [], []
         for i in range(src.n_frames):
             src.seek(i)
-            frame = src.convert("RGB")
-            left = round(frame.width * GIF_TRIM[n])
-            frames.append(frame.crop((left, 0, frame.width, frame.height)))
+            frames.append(src.convert("RGB"))
             durations.append(src.info.get("duration", 120))
+        if n == 1:
+            # Title page: lift colour and swap the soft dust for sharp glints.
+            import hero_sparkle
+            frames = hero_sparkle.build(frames)
+        left = round(frames[0].width * GIF_TRIM[n])
+        frames = [f.crop((left, 0, f.width, f.height)) for f in frames]
 
         def save_loop(path, width, quality):
             seq = frames
