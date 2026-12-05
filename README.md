@@ -145,7 +145,7 @@ point to 23 min
 
 Gloria Mark at UC Irvine has spent years studying interrupted work. On average, it takes about 23 minutes to get back to the original task after an interruption.
 
-Twenty-three minutes. That's not a ping. That's a wave you missed.
+A thirty-second interruption can cost you twenty-three minutes.
 
 walk the list, one beat each
 

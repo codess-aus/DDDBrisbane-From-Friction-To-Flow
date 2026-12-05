@@ -1034,7 +1034,7 @@
     const ping = () => { chaos = Math.min(0.85, chaos + 0.14); IntroFx.set({ chaos }); IntroFx.ping(); Sound.ping(0, 0.06); };
     const cues = [
       [0, () => { say("Late at night. Finally, a clear run at the problem."); Sound.motif(0, 0.05, false); }],
-      [2000, () => { say("Ping. Switch. Ping. Start again."); ping(); }],
+      [2000, () => { say("Interrupt. Switch. Interrupt. Start again."); ping(); }],
       [2350, ping], [2650, ping], [3000, ping], [3250, ping], [3550, ping], [3800, ping],
       [4300, () => { say("Twenty-three minutes to find your way back. Every time."); IntroFx.set({ chaos: 1 }); Sound.crash(0, 0.22); }],
       [6100, () => { say("Then, once in a while, the paddling stops."); IntroFx.set({ chaos: 0, wave: 1 }); Sound.swell(0, 0.2); }],
